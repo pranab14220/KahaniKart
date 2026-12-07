@@ -1,461 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KahaniKart</title>
+<meta name="theme-color" content="#17131f">
+<meta name="description" content="KahaniKart — pyaar, suspense, horror aur emotions se bhari interactive kahaniyan. Apni agli kahani chuniye.">
+<title>KahaniKart — Har Kahani Mein Ek Nayi Duniya</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #0f172a;
-  color: white;
-  min-height: 100vh;
-  padding: 20px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  max-width: 900px;
-  margin: 0 auto 20px;
-}
-
-.saved-btn, .lastread-btn {
-  background: #1e293b;
-  border: 1px solid rgba(255,255,255,.08);
-  color: white;
-  padding: 8px 12px;
-  border-radius: 50%;
-  font-size: 18px;
-  cursor: pointer;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.header-center {
-  text-align: center;
-}
-
-.logo {
-  font-size: 40px;
-  margin-bottom: 6px;
-}
-
-.title {
-  font-size: 32px;
-  font-weight: bold;
-}
-
-#welcome {
-  margin-top: 6px;
-  font-size: 15px;
-  color: #22c55e;
-  font-weight: bold;
-}
-
-/* === NEW FILTER BAR === */
-.filter-bar {
-  max-width: 900px;
-  margin: 0 auto 25px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.filter-toggle {
-  background: #1e293b;
-  border: 1px solid rgba(255,255,255,.08);
-  color: white;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.category-scroll {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-
-.category-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.category-pill {
-  background: #1e293b;
-  border: 1px solid rgba(255,255,255,.1);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.category-pill.active {
-  background: #ef4444;
-  border-color: #ef4444;
-}
-
-/* Games Grid */
-.games {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 900px;
-  margin: auto;
-}
-
-@media (min-width: 768px) {
-  .games {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.gameCard {
-  position: relative;
-  display: block;
-  text-decoration: none;
-  color: white;
-  background: #1e293b;
-  padding: 15px;
-  border-radius: 16px;
-  transition: .3s;
-}
-
-.gameCard:active {
-  transform: scale(.98);
-}
-
-.thumbnail {
-  width: 100%;
-  aspect-ratio: 16 / 12;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  background: #334155;
-}
-
-.gameTitle {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-.gameDesc {
-  font-size: 13px;
-  opacity: .8;
-  line-height: 1.4;
-}
-
-.heart-btn {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: transparent;
-  border: none;
-  font-size: 18px;
-  color: white;
-  cursor: pointer;
-  padding: 0;
-}
-
-.heart-btn.saved {
-  color: #ef4444;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 30px;
-  opacity: .6;
-  font-size: 14px;
-}
+:root{--bg:#f7f3ed;--paper:#fffdf9;--ink:#211b27;--muted:#776e78;--plum:#39253f;--plum2:#56385d;--orange:#e18b45;--line:#e9e0d7;--rose:#f3e3df;--shadow:0 14px 36px rgba(44,28,42,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(247,243,237,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(75,52,72,.09)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:var(--plum);box-shadow:0 7px 18px rgba(57,37,63,.2);flex:none}
+.brand-mark svg{width:29px;height:29px}
+.brand-name{font-family:Georgia,serif;font-size:26px;line-height:1;font-weight:700;letter-spacing:-.7px;color:var(--plum)}
+.brand-name span{color:var(--orange)}
+.brand-tag{font-size:10px;letter-spacing:1.65px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.nav-btn{border:1px solid var(--line);background:var(--paper);color:var(--plum);border-radius:13px;padding:10px 13px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;transition:.2s}
+.nav-btn:hover,.nav-btn.active{border-color:#d6b8a2;background:#f5e9df}
+.nav-btn .symbol{font-size:16px}
+.hero{padding:42px 0 30px}
+.hero-panel{position:relative;overflow:hidden;min-height:340px;border-radius:28px;background:linear-gradient(112deg,#2d2035 0%,#49334e 58%,#6a4558 100%);color:white;padding:48px 52px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;box-shadow:var(--shadow)}
+.hero-panel:before,.hero-panel:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.hero-panel:before{width:390px;height:390px;right:-90px;top:-190px}
+.hero-panel:after{width:280px;height:280px;right:40px;bottom:-205px}
+.hero-copy{position:relative;z-index:2;max-width:570px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#f5c18e;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.eyebrow:before{content:"";width:23px;height:1px;background:var(--orange)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,57px);line-height:1.08;letter-spacing:-1.4px;margin-bottom:16px;font-weight:700}
+.hero h1 em{font-style:normal;color:#f2b47b}
+.hero-copy p{color:#e4dce5;font-size:15px;line-height:1.8;max-width:470px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:25px;padding:13px 20px;border-radius:13px;background:var(--orange);color:#281c2d;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(225,139,69,.22);transition:.2s}
+.hero-cta:hover{transform:translateY(-2px);background:#f0a35f}
+.hero-art{height:245px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.book{position:absolute;width:150px;height:205px;border-radius:10px 17px 17px 10px;box-shadow:0 22px 35px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-align:center;padding:17px;font-family:Georgia,serif}
+.book:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.22)}
+.book small{display:block;font-family:system-ui,sans-serif;font-size:8px;letter-spacing:2px;margin-bottom:12px;opacity:.8}
+.book strong{font-size:23px;line-height:1.1}
+.book-one{background:linear-gradient(145deg,#c77a56,#743f51);transform:rotate(-13deg) translate(-50px,7px);color:#fff4e7}
+.book-two{background:linear-gradient(145deg,#d7b47e,#936b47);transform:rotate(9deg) translate(49px,-2px);color:#352536}
+.book-three{background:linear-gradient(145deg,#76617e,#3a2d4b);transform:rotate(-1deg) translate(0,-13px);color:#fff4e7;z-index:2}
+.hero-spark{position:absolute;color:#f5c18e;font-size:23px}
+.spark-one{top:13px;right:20px}.spark-two{bottom:16px;left:25px;font-size:15px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:20px 0 17px}
+.section-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#b2764b;text-transform:uppercase;margin-bottom:7px}
+.section-head h2{font-family:Georgia,serif;font-size:28px;color:var(--plum);letter-spacing:-.5px}
+.section-sub{font-size:13px;color:var(--muted);margin-top:5px}
+.search-wrap{position:relative;width:min(330px,100%)}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#8d818b}
+.search-wrap input{width:100%;border:1px solid var(--line);outline:none;border-radius:13px;background:var(--paper);padding:13px 14px 13px 42px;color:var(--ink);font-size:13px;transition:.2s}
+.search-wrap input:focus{border-color:#b78b9a;box-shadow:0 0 0 3px rgba(86,56,93,.08)}
+.category-row{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}
+.category-row::-webkit-scrollbar{display:none}
+.category{white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:#5e5360;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:700;transition:.2s}
+.category:hover,.category.active{background:var(--plum);border-color:var(--plum);color:#fff}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:34px}
+.story-card{position:relative;overflow:hidden;border:1px solid rgba(77,54,70,.08);border-radius:19px;background:var(--paper);box-shadow:0 7px 22px rgba(44,28,42,.045);transition:transform .22s,box-shadow .22s}
+.story-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.story-link{display:block;height:100%}
+.cover{height:174px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff}
+.cover:before,.cover:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%}
+.cover:before{width:190px;height:190px;right:-32px;top:-90px}
+.cover:after{width:130px;height:130px;left:-36px;bottom:-78px}
+.cover-icon{font-size:53px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2));position:relative;z-index:1}
+.cover-label{position:absolute;left:14px;top:13px;border:1px solid rgba(255,255,255,.3);background:rgba(25,17,29,.2);backdrop-filter:blur(6px);border-radius:20px;padding:5px 9px;font-size:9px;letter-spacing:1.2px;font-weight:800;text-transform:uppercase}
+.cover-moon{background:linear-gradient(135deg,#25334b,#69516e 60%,#c17b66)}
+.cover-heart{background:linear-gradient(135deg,#8d4657,#c17b77 60%,#e1aa83)}
+.cover-agent{background:linear-gradient(135deg,#1c3541,#365c65 55%,#bd9165)}
+.cover-royal{background:linear-gradient(135deg,#4c345c,#936c82 60%,#d0a46d)}
+.cover-horror{background:linear-gradient(135deg,#172d2b,#3b5550 60%,#8b6a55)}
+.story-info{padding:15px 16px 17px}
+.story-meta{display:flex;align-items:center;gap:7px;color:#a07862;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px}
+.story-title{font-family:Georgia,serif;font-size:19px;color:var(--plum);margin-bottom:7px;padding-right:22px}
+.story-desc{font-size:12px;line-height:1.6;color:var(--muted);min-height:39px}
+.heart-btn{position:absolute;right:12px;bottom:15px;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:#fffdf9;color:#8d7581;display:grid;place-items:center;font-size:15px;z-index:3;transition:.2s}
+.heart-btn.saved{background:#fae8e7;border-color:#f0c7c3;color:#d45b62}
+.empty-state{display:none;text-align:center;padding:45px 15px;color:var(--muted);background:var(--paper);border:1px dashed #ddcfc5;border-radius:18px;margin-bottom:30px}
+.empty-state strong{display:block;color:var(--plum);font-family:Georgia,serif;font-size:21px;margin-bottom:7px}
+.site-footer{margin-top:15px;background:#211a28;color:#d8cbd8;padding:30px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.footer-brand{font-family:Georgia,serif;font-weight:700;font-size:21px;color:#fff}
+.footer-brand span{color:var(--orange)}
+.footer-note{font-size:11px;color:#a99eaa;margin-top:5px}
+.footer-right{font-size:12px;color:#c7b8c7}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#2d2232;color:#fff;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);z-index:50;transition:.25s;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.container{width:min(100% - 28px,600px)}.nav{height:68px}.brand-mark{width:42px;height:42px}.brand-name{font-size:23px}.brand-tag{font-size:8px}.nav-btn{padding:9px 10px;font-size:11px}.nav-btn .word{display:none}.hero{padding:23px 0 23px}.hero-panel{padding:30px 25px 24px;grid-template-columns:1fr;min-height:0;border-radius:22px}.hero h1{font-size:39px}.hero-copy p{font-size:13px;max-width:420px}.hero-art{height:180px;margin-top:13px}.book{width:112px;height:153px}.book strong{font-size:18px}.section-head{align-items:flex-start;flex-direction:column}.section-head h2{font-size:25px}.search-wrap{width:100%}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:135px}.cover-icon{font-size:43px}.story-info{padding:12px}.story-title{font-size:16px}.story-desc{font-size:11px;min-height:52px}.heart-btn{right:9px;bottom:11px;width:29px;height:29px}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.brand-name{font-size:20px}.nav-actions{gap:5px}.story-grid{gap:9px}.cover{height:116px}.story-title{font-size:15px}.story-info{padding:10px}}
 </style>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-
-<div class="header">
-  <div style="display: flex; flex-direction: column; gap: 8px;">
-    <button class="saved-btn" id="savedBtn" onclick="toggleSavedFilter()">❤️</button>
-    <button class="lastread-btn" id="lastReadBtn" onclick="toggleLastReadFilter()">🕒</button>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./" aria-label="KahaniKart home">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5c4.1-.9 7.8-.1 11 2.1v16c-3.2-2.2-6.9-3-11-2.1v-16Z" stroke="#FFF5E8" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 7.5c-4.1-.9-7.8-.1-11 2.1v16c3.2-2.2 6.9-3 11-2.1v-16Z" stroke="#FFF5E8" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9.7v16" stroke="#E9A263" stroke-width="1.8"/><path d="M9 12.5c1.5-.1 2.8.1 4 .6M9 16c1.5-.1 2.8.1 4 .6M23 12.5c-1.5-.1-2.8.1-4 .6M23 16c-1.5-.1-2.8.1-4 .6" stroke="#E9A263" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <div><div class="brand-name">Kahani<span>Kart</span></div><div class="brand-tag">Stories that stay with you</div></div>
+    </a>
+    <div class="nav-actions">
+      <button class="nav-btn" id="savedBtn" type="button" aria-label="Saved stories"><span class="symbol">♡</span><span class="word">Saved</span></button>
+      <button class="nav-btn" id="lastReadBtn" type="button" aria-label="Continue reading"><span class="symbol">◷</span><span class="word">Continue</span></button>
+    </div>
   </div>
+</header>
 
-  <div class="header-center">
-    <div class="logo">📖</div>
-    <div class="title">KahaniKart</div>
-    <div id="welcome"></div>
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Aapki kahaniyon ki duniya</div>
+          <h1>Har kahani mein<br><em>ek nayi duniya.</em></h1>
+          <p>Pyaar, raaz, suspense aur jazbaat — apni pasand ki kahani chuniye aur har mod par khud faisla kijiye.</p>
+          <a class="hero-cta" href="#stories">Kahaniyan explore karein <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✧</span>
+          <div class="book book-one"><div><small>KAHANIKART ORIGINAL</small><strong>Ek<br>Adhoori<br>Dastaan</strong></div></div>
+          <div class="book book-two"><div><small>RAAZ • ROMANCE</small><strong>Chhupe<br>Hue Raaz</strong></div></div>
+          <div class="book book-three"><div><small>YOUR NEXT READ</small><strong>Nayi<br>Kahani</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="stories">
+    <div class="section-head">
+      <div><div class="section-kicker">Discover stories</div><h2>Apni agli kahani chuniye</h2><p class="section-sub">Aapke mood ke hisaab se kahaniyan.</p></div>
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Kahani search karein..." aria-label="Search stories"></label>
+    </div>
+    <div class="category-row" id="categoryRow" aria-label="Story categories">
+      <button class="category active" data-category="all" type="button">✦ Sabhi</button>
+      <button class="category" data-category="romantic" type="button">♡ Romantic</button>
+      <button class="category" data-category="emotional" type="button">☁ Emotional</button>
+      <button class="category" data-category="horror" type="button">☾ Horror</button>
+      <button class="category" data-category="thriller" type="button">⌁ Thriller</button>
+      <button class="category" data-category="mystery" type="button">⌕ Mystery</button>
+      <button class="category" data-category="comedy" type="button">☻ Comedy</button>
+      <button class="category" data-category="school" type="button">✎ School & College</button>
+      <button class="category" data-category="family" type="button">♡ Family Drama</button>
+      <button class="category" data-category="fantasy" type="button">✧ Fantasy</button>
+      <button class="category" data-category="scifi" type="button">✦ Sci-Fi</button>
+      <button class="category" data-category="adventure" type="button">➶ Adventure</button>
+      <button class="category" data-category="breakup" type="button">💔 Breakup</button>
+      <button class="category" data-category="chat" type="button">▤ Chat Stories</button>
+    </div>
+
+    <div class="story-grid" id="gamesContainer">
+      <article class="story-card" data-id="game1" data-categories="romantic,thriller" data-search="raat ki sawari rahasyamay raat biker romance thriller">
+        <a class="story-link" href="game1.html" aria-label="Read Raat Ki Sawari">
+          <div class="cover cover-moon"><span class="cover-label">Romance • Thriller</span><span class="cover-icon">🌙</span></div>
+          <div class="story-info"><div class="story-meta">✦ Interactive story</div><h3 class="story-title">Raat Ki Sawari</h3><p class="story-desc">Ek rahasyamay raat aur ek anjaan biker ki kahani.</p></div>
+        </a>
+        <button class="heart-btn" type="button" aria-label="Save Raat Ki Sawari" data-save="game1">♡</button>
+      </article>
+
+      <article class="story-card" data-id="game2" data-categories="emotional,breakup" data-search="adhoora sach pyar judaai emotional breakup">
+        <a class="story-link" href="games/adhoora-sach/index.html" aria-label="Read Adhoora Sach">
+          <div class="cover cover-heart"><span class="cover-label">Emotional • Romance</span><span class="cover-icon">💌</span></div>
+          <div class="story-info"><div class="story-meta">✦ Interactive story</div><h3 class="story-title">Adhoora Sach</h3><p class="story-desc">Pyar, judaai aur chhupe hue raaz ki emotional kahani.</p></div>
+        </a>
+        <button class="heart-btn" type="button" aria-label="Save Adhoora Sach" data-save="game2">♡</button>
+      </article>
+
+      <article class="story-card" data-id="game3" data-categories="thriller,mystery" data-search="raw agent shabnam espionage thriller mystery">
+        <a class="story-link" href="games/raw-agent-shabnam/index.html" aria-label="Read RAW Agent Shabnam">
+          <div class="cover cover-agent"><span class="cover-label">Mystery • Thriller</span><span class="cover-icon">🕵️</span></div>
+          <div class="story-info"><div class="story-meta">✦ Interactive story</div><h3 class="story-title">RAW Agent Shabnam</h3><p class="story-desc">Romance aur espionage se bhari thriller story.</p></div>
+        </a>
+        <button class="heart-btn" type="button" aria-label="Save RAW Agent Shabnam" data-save="game3">♡</button>
+      </article>
+
+      <article class="story-card" data-id="game4" data-categories="fantasy" data-search="rajkumar aur rahasya fantasy royal coming soon">
+        <a class="story-link" href="#" aria-label="Rajkumar Aur Rahasya coming soon">
+          <div class="cover cover-royal"><span class="cover-label">Fantasy</span><span class="cover-icon">👑</span></div>
+          <div class="story-info"><div class="story-meta">✦ Coming soon</div><h3 class="story-title">Rajkumar Aur Rahasya</h3><p class="story-desc">Ek shahi duniya, anjaane raaz aur ek naya safar.</p></div>
+        </a>
+        <button class="heart-btn" type="button" aria-label="Save Rajkumar Aur Rahasya" data-save="game4">♡</button>
+      </article>
+
+      <article class="story-card" data-id="game5" data-categories="horror" data-search="horror night scary horror night">
+        <a class="story-link" href="#" aria-label="Horror Night coming soon">
+          <div class="cover cover-horror"><span class="cover-label">Horror</span><span class="cover-icon">👻</span></div>
+          <div class="story-info"><div class="story-meta">✦ Coming soon</div><h3 class="story-title">Horror Night</h3><p class="story-desc">Andheri raat mein shuru hota ek khaufnaak khel.</p></div>
+        </a>
+        <button class="heart-btn" type="button" aria-label="Save Horror Night" data-save="game5">♡</button>
+      </article>
+    </div>
+    <div class="empty-state" id="emptyState"><strong>Koi kahani nahi mili</strong><span>Search ya category badal kar dekhiye.</span></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><div class="footer-brand">Kahani<span>Kart</span></div><div class="footer-note">Har kahani mein ek nayi duniya.</div></div>
+    <div class="footer-right">Made with ♥ for story lovers</div>
   </div>
-  <div style="width: 36px;"></div>
-</div>
-
-<!-- === NEW FILTER BAR === -->
-<div class="filter-bar">
-  <div class="filter-toggle" id="filterToggle" onclick="resetCategoryFilter()">✨</div>
-  
-  <div class="category-scroll">
-    <div class="category-pill" data-category="romantic">✨ Romantic</div>
-    <div class="category-pill" data-category="emotional">😢 Sad / Emotional</div>
-    <div class="category-pill" data-category="horror">😱 Horror</div>
-    <div class="category-pill" data-category="thriller">🔪 Thriller</div>
-    <div class="category-pill" data-category="mystery">🕵️ Mystery</div>
-    <div class="category-pill" data-category="comedy">😂 Comedy</div>
-    <div class="category-pill" data-category="school">🏫 School & College</div>
-    <div class="category-pill" data-category="family">👨‍👩‍👧 Family Drama</div>
-    <div class="category-pill" data-category="fantasy">🌌 Fantasy</div>
-    <div class="category-pill" data-category="scifi">🚀 Science Fiction</div>
-    <div class="category-pill" data-category="supernatural">👻 Supernatural</div>
-    <div class="category-pill" data-category="adventure">🏹 Adventure</div>
-    <div class="category-pill" data-category="historical">👑 Historical</div>
-    <div class="category-pill" data-category="crime">🕵️ Crime & Detective</div>
-    <div class="category-pill" data-category="breakup">💔 Breakup</div>
-    <div class="category-pill" data-category="chat">💬 Chat Stories</div>
-  </div>
-</div>
-
-<div class="games" id="gamesContainer">
-
-  <!-- Game 1 -->
-  <a class="gameCard" href="game1.html" data-id="game1" data-categories="romantic,thriller">
-    <img src="media/game1/logo.png" class="thumbnail">
-    <div class="gameTitle">🌙 Raat Ki Sawari</div>
-    <div class="gameDesc">Ek rahasyamay raat aur ek anjaan biker ki kahani.</div>
-    <button class="heart-btn" onclick="event.preventDefault(); toggleSave(this, 'game1')">🩵</button>
-  </a>
-
-  <!-- Game 2 -->
-  <a class="gameCard" href="games/adhoora-sach/index.html" data-id="game2" data-categories="emotional,breakup">
-    <img src="media/game1/logo.png" class="thumbnail">
-    <div class="gameTitle">❤️ Adhoora Sach</div>
-    <div class="gameDesc">Pyar, judaai aur chhupe hue raaz ki emotional kahani.</div>
-    <button class="heart-btn" onclick="event.preventDefault(); toggleSave(this, 'game2')">🩵</button>
-  </a>
-
-  <!-- Game 3 -->
-  <a class="gameCard" href="games/raw-agent-shabnam/index.html" data-id="game3" data-categories="thriller,mystery">
-    <img src="media/game1/logo.png" class="thumbnail">
-    <div class="gameTitle">🕵️ RAW Agent Shabnam</div>
-    <div class="gameDesc">Romance aur espionage se bhari thriller story.</div>
-    <button class="heart-btn" onclick="event.preventDefault(); toggleSave(this, 'game3')">🩵</button>
-  </a>
-
-  <!-- Game 4 -->
-  <a class="gameCard" href="#" data-id="game4" data-categories="fantasy">
-    <img src="media/game1/logo.png" class="thumbnail">
-    <div class="gameTitle">👑 Rajkumar Aur Rahasya</div>
-    <div class="gameDesc">Coming Soon...</div>
-    <button class="heart-btn" onclick="event.preventDefault(); toggleSave(this, 'game4')">🩵</button>
-  </a>
-
-  <!-- Game 5 -->
-  <a class="gameCard" href="#" data-id="game5" data-categories="horror">
-    <img src="media/game1/logo.png" class="thumbnail">
-    <div class="gameTitle">😱 Horror Night</div>
-    <div class="gameDesc">Coming Soon...</div>
-    <button class="heart-btn" onclick="event.preventDefault(); toggleSave(this, 'game5')">🩵</button>
-  </a>
-
-</div>
-
-<div class="footer">
-  Made with ❤️ by KahaniKart
-</div>
-
-<div id="toast" class="toast"></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// ==================== CATEGORY FILTER ====================
-let activeCategory = null;
-
-function filterByCategory(category) {
-  const cards = document.querySelectorAll(".gameCard");
-  const toggleBtn = document.getElementById("filterToggle");
-
-  activeCategory = category;
-
-  cards.forEach(card => {
-    const categories = card.getAttribute("data-categories") || "";
-    if (categories.includes(category)) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
+const FAVORITES_KEY='kahanikart_favorites';
+const LAST_READ_KEY='kahanikart_last_read';
+let activeCategory='all';
+let viewMode='all';
+const cards=[...document.querySelectorAll('.story-card')];
+const searchInput=document.getElementById('searchInput');
+const toast=document.getElementById('toast');
+let toastTimer;
+function readList(key){try{return JSON.parse(localStorage.getItem(key))||[]}catch{return []}}
+function writeList(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)}
+function renderCards(){
+  const term=searchInput.value.trim().toLowerCase();
+  const favorites=readList(FAVORITES_KEY);
+  const history=readList(LAST_READ_KEY);
+  let visible=0;
+  cards.forEach(card=>{
+    const cats=(card.dataset.categories||'').split(',');
+    const matchesCategory=activeCategory==='all'||cats.includes(activeCategory);
+    const matchesSearch=(card.dataset.search+' '+card.innerText).toLowerCase().includes(term);
+    const matchesMode=viewMode==='saved'?favorites.includes(card.dataset.id):viewMode==='recent'?history.includes(card.dataset.id):true;
+    const show=matchesCategory&&matchesSearch&&matchesMode;
+    card.hidden=!show;
+    if(show)visible++;
   });
-
-  toggleBtn.innerHTML = "❌";
-}
-
-function resetCategoryFilter() {
-  const cards = document.querySelectorAll(".gameCard");
-  const toggleBtn = document.getElementById("filterToggle");
-
-  activeCategory = null;
-  cards.forEach(card => card.style.display = "block");
-  toggleBtn.innerHTML = "✨";
-}
-
-document.querySelectorAll(".category-pill").forEach(pill => {
-  pill.addEventListener("click", () => {
-    const category = pill.getAttribute("data-category");
-    filterByCategory(category);
+  document.getElementById('emptyState').style.display=visible?'none':'block';
+  document.querySelectorAll('[data-save]').forEach(btn=>{
+    const saved=favorites.includes(btn.dataset.save);
+    btn.classList.toggle('saved',saved);
+    btn.textContent=saved?'♥':'♡';
   });
+  document.getElementById('savedBtn').classList.toggle('active',viewMode==='saved');
+  document.getElementById('lastReadBtn').classList.toggle('active',viewMode==='recent');
+}
+document.getElementById('categoryRow').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-category]');if(!btn)return;
+  activeCategory=btn.dataset.category;viewMode='all';
+  document.querySelectorAll('.category').forEach(item=>item.classList.toggle('active',item===btn));
+  renderCards();
 });
-
-// ==================== SAVED + LAST READ ====================
-const FAVORITES_KEY = "kahanikart_favorites";
-const LAST_READ_KEY = "kahanikart_last_read";
-
-function getFavorites() {
-  return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
-}
-
-function saveFavorites(favs) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favs));
-}
-
-function toggleSave(heartBtn, gameId) {
-  event.stopImmediatePropagation();
-  let favorites = getFavorites();
-  const isSaved = favorites.includes(gameId);
-
-  if (isSaved) {
-    favorites = favorites.filter(id => id !== gameId);
-    heartBtn.classList.remove('saved');
-    heartBtn.innerHTML = '🩵';
-  } else {
-    favorites.push(gameId);
-    heartBtn.classList.add('saved');
-    heartBtn.innerHTML = '❤️';
-  }
-  saveFavorites(favorites);
-}
-
-function getLastRead() {
-  return JSON.parse(localStorage.getItem(LAST_READ_KEY)) || [];
-}
-
-function addToLastRead(gameId) {
-  let lastRead = getLastRead();
-  lastRead = lastRead.filter(id => id !== gameId);
-  lastRead.unshift(gameId);
-  if (lastRead.length > 10) lastRead.pop();
-  localStorage.setItem(LAST_READ_KEY, JSON.stringify(lastRead));
-}
-
-document.querySelectorAll(".gameCard").forEach(card => {
-  card.addEventListener("click", () => {
-    const id = card.getAttribute("data-id");
-    if (id) addToLastRead(id);
-  });
+searchInput.addEventListener('input',renderCards);
+document.getElementById('savedBtn').addEventListener('click',()=>{
+  viewMode=viewMode==='saved'?'all':'saved';renderCards();
+  if(viewMode==='saved'&&!readList(FAVORITES_KEY).length)showToast('Abhi koi saved kahani nahi hai. ♡ dabakar save karein.');
 });
-
-let filterActive = false;
-let lastReadFilterActive = false;
-
-function toggleSavedFilter() {
-  const container = document.getElementById("gamesContainer");
-  const cards = container.querySelectorAll(".gameCard");
-  const favorites = getFavorites();
-
-  filterActive = !filterActive;
-  lastReadFilterActive = false;
-
-  if (filterActive) {
-    cards.forEach(card => {
-      const id = card.getAttribute("data-id");
-      card.style.display = favorites.includes(id) ? "block" : "none";
-    });
-    document.getElementById("savedBtn").classList.add("active");
-  } else {
-    cards.forEach(card => card.style.display = "block");
-    document.getElementById("savedBtn").classList.remove("active");
+document.getElementById('lastReadBtn').addEventListener('click',()=>{
+  viewMode=viewMode==='recent'?'all':'recent';renderCards();
+  if(viewMode==='recent'&&!readList(LAST_READ_KEY).length)showToast('Aapne abhi tak koi kahani shuru nahi ki.');
+});
+document.getElementById('gamesContainer').addEventListener('click',e=>{
+  const saveBtn=e.target.closest('[data-save]');
+  if(saveBtn){
+    e.preventDefault();e.stopPropagation();
+    const id=saveBtn.dataset.save;let favorites=readList(FAVORITES_KEY);
+    favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+    writeList(FAVORITES_KEY,favorites);renderCards();
+    showToast(favorites.includes(id)?'Kahani Saved ♥':'Saved list se hata diya');
+    return;
   }
-}
-
-// ==================== IMPROVED LAST READ POPUP ====================
-function toggleLastReadFilter() {
-  const container = document.getElementById("gamesContainer");
-  const cards = container.querySelectorAll(".gameCard");
-  const lastReadBtn = document.getElementById("lastReadBtn");
-  const lastRead = getLastRead();
-
-  lastReadFilterActive = !lastReadFilterActive;
-  filterActive = false;
-
-  if (lastReadFilterActive) {
-    if (lastRead.length === 0) {
-      showToast("Aapne abhi tak koi story nahi padhi hai. Pehli story padh kar shuru karein!");
-      lastReadFilterActive = false;
-      return;
-    }
-
-    cards.forEach(card => {
-      const id = card.getAttribute("data-id");
-      card.style.display = lastRead.includes(id) ? "block" : "none";
-    });
-
-    lastReadBtn.innerHTML = "🔙";
-    lastReadBtn.classList.add("active");
-    document.getElementById("savedBtn").classList.remove("active");
-  } else {
-    cards.forEach(card => card.style.display = "block");
-    lastReadBtn.innerHTML = "🕒";
-    lastReadBtn.classList.remove("active");
+  const link=e.target.closest('.story-link');
+  if(link&&link.getAttribute('href')&&link.getAttribute('href')!=='#'){
+    const id=link.closest('.story-card').dataset.id;
+    const history=readList(LAST_READ_KEY).filter(x=>x!==id);
+    history.unshift(id);writeList(LAST_READ_KEY,history.slice(0,10));
   }
-}
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.innerHTML = message;
-  toast.style.display = "block";
-  setTimeout(() => toast.style.display = "none", 2200);
-}
-
-function loadSavedHearts() {
-  const favorites = getFavorites();
-  document.querySelectorAll(".heart-btn").forEach(heart => {
-    const card = heart.closest(".gameCard");
-    const gameId = card.getAttribute("data-id");
-    if (favorites.includes(gameId)) {
-      heart.classList.add("saved");
-      heart.innerHTML = "❤️";
-    }
-  });
-}
-
-// Telegram Welcome
-if (window.Telegram && window.Telegram.WebApp) {
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
-  const user = tg.initDataUnsafe?.user;
-  const welcomeEl = document.getElementById("welcome");
-  if (user && welcomeEl) {
-    welcomeEl.innerHTML = `👋 Welcome, <b>${user.first_name}</b>`;
-  }
-}
-
-loadSavedHearts();
+});
+renderCards();
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
 </script>
-
 </body>
 </html>
