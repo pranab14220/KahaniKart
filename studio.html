@@ -71,10 +71,63 @@ body{background:#f6e9c3;color:#4b2e18;background-image:radial-gradient(ellipse a
 :fullscreen{background:#f6e9c3}
 @media(max-width:760px){.side{background:#efe0b7}.navitem.active{background:#dfc486}}
 </style>
+
+<style id="kahani-studio-responsive-polish">
+/* Compact, consistent studio navigation */
+.layout{grid-template-columns:82px minmax(0,1fr)}
+.side{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px}
+.side h3{font-size:9px;letter-spacing:1px;text-align:center;line-height:1.4}
+.navitem{width:52px;height:52px;min-width:52px;padding:0;margin:0;display:grid;place-items:center;border:1px solid #c6a568;border-radius:13px;background:linear-gradient(145deg,#f8edcf,#ead5a0);color:#76502a;text-align:center;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.navitem span{font-family:Georgia,serif;font-size:27px;font-weight:900;line-height:1;color:#71451e;text-shadow:0 1px #fff0c4}
+.navitem:hover,.navitem.active{transform:translateY(-1px);background:linear-gradient(145deg,#e9ce8c,#d9b96f);border-color:#9b632b;color:#4b2e18;box-shadow:0 4px 11px #76532625}
+.navitem:focus-visible{outline:3px solid #bd8a43;outline-offset:2px}
+.top{gap:10px}.top .brand{white-space:nowrap}.top .brand small{color:#8a6338!important}
+.main{min-width:0}.heading{flex-wrap:wrap}.heading h1{letter-spacing:-.35px}
+.panel,.block{box-shadow:0 4px 13px #76532612}
+.field input:focus,.field textarea:focus,.field select:focus,.choice-row input:focus,.choice-row select:focus{outline:2px solid #bd995a;outline-offset:1px}
+.btn,.remove,.add{transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover,.remove:hover,.add:hover{filter:brightness(1.035)}
+.block-head{min-width:0}.block-actions{flex-shrink:0}.scene-toggle{overflow:hidden}
+.float-actions{max-width:calc(100vw - 24px)}
+@media(max-width:760px){
+ .layout{display:flex;flex-direction:column;min-height:calc(100vh - 62px)}
+ .side{width:100%;height:78px;min-height:78px;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid #c6a568}
+ .side h3{display:none}
+ .navitem{width:50px;height:50px;min-width:50px;flex:0 0 50px;border-radius:12px}
+ .navitem span{font-size:27px}
+ .main{padding:18px 14px 104px}
+ .heading{align-items:center;gap:10px;margin-bottom:15px}
+ .heading h1{font-size:25px}
+ .heading .muted{max-width:44ch}
+ .heading>.btn{flex:0 0 auto;padding:10px 12px}
+ .block{padding:13px;margin-bottom:11px}
+ .block.collapsed{padding:12px}
+ .block-head{gap:7px}
+ .block-actions{gap:5px}
+ .block-actions .btn,.block-actions .remove{padding:8px 9px;font-size:11px}
+ .scene-summary{max-width:48vw}
+ .float-actions{left:10px;right:10px;bottom:10px;gap:6px;padding:7px}
+ .float-actions .autosave-status{font-size:9px;padding:0 2px}
+ .float-actions .btn{padding:10px 8px;font-size:11px;min-width:0}
+ .preview{height:55vh;min-height:300px}
+}
+@media(max-width:390px){
+ .side{height:70px;min-height:70px;gap:10px}
+ .navitem{width:46px;height:46px;min-width:46px;flex-basis:46px}
+ .navitem span{font-size:25px}
+ .main{padding-left:11px;padding-right:11px}
+ .heading h1{font-size:22px}
+ .heading .muted{font-size:10px}
+ .block-actions .btn,.block-actions .remove{padding:7px;font-size:10px}
+ .scene-summary{max-width:42vw}
+ .autosave-status{display:none}
+}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
-<div class="layout"><aside class="side"><h3>Game Builder</h3><button class="navitem active" data-tab="builder">✦ Story Builder</button><button class="navitem" data-tab="details">⚙ Game Details</button><button class="navitem" data-tab="play">▶ Live Preview</button></aside>
+<div class="layout"><aside class="side" aria-label="Studio sections"><h3>Game Builder</h3><button class="navitem active" data-tab="builder" aria-label="Story Builder" title="Story Builder"><span aria-hidden="true">✦</span></button><button class="navitem" data-tab="details" aria-label="Game Details" title="Game Details"><span aria-hidden="true">⚙</span></button><button class="navitem" data-tab="play" aria-label="Live Preview" title="Live Preview"><span aria-hidden="true">▶</span></button></aside>
 <main class="main">
 <section class="tab" id="tab-builder"><div class="heading"><div><h1>Story Sequence</h1><div class="muted">Har line, uska artwork aur uske choices ek hi block mein banayein.</div></div><button class="btn gold" id="addBlockTop">＋ Add Line</button></div><div id="blocks"></div><button class="add" id="addBlock">＋ Add Next Story / Dialogue Block</button><p class="hint">Har block ek story moment hai. Choice ke saath agla block select karke branching story bana sakte hain.</p></section>
 <section class="tab" id="tab-details" hidden><div class="heading"><div><h1>Game Details</h1><div class="muted">Apne game ki basic information set karein.</div></div></div><div class="panel"><div class="field"><label>Game Name</label><input id="gameName" value="Mera Pehla Game" placeholder="Game name"></div><div class="field"><label>Short Description</label><textarea id="gameDesc" placeholder="Game description">Ek interactive kahani jahan har choice ka asar hoga.</textarea></div><div class="grid2"><div class="field"><label>Genre</label><select id="genre"><option>Drama</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Horror</option><option>Fantasy</option><option>Adventure</option><option>Comedy</option></select></div><div class="field"><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><div class="grid2"><div class="field"><label>Background Music</label><label class="upload">Upload music<input id="musicUpload" type="file" accept="audio/*"></label></div><div class="field"><label>Sound Effects</label><label class="upload">Upload SFX<input id="sfxUpload" type="file" accept="audio/*"></label></div></div></div></section>
