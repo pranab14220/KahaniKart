@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d18">
+<meta name="theme-color" content="#28190f">
 <meta name="description" content="KahaniKart — interactive choice-based visual novel games. Choose your path, shape your story.">
 <title>KahaniKart — Choose Your Story</title>
 <style>
@@ -20,6 +20,36 @@ header{height:74px;position:sticky;top:0;z-index:20;background:rgba(16,13,24,.91
 footer{border-top:1px solid #2b2433;background:#14101b;padding:26px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:14px}.foot-logo{font:700 20px Georgia,serif}.foot-logo span{color:var(--gold)}.foot small{display:block;color:#8f8294;font-size:10px;margin-top:4px}.foot-note{font-size:11px;color:#9c90a0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f0c18e;color:#251a2c;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:700;z-index:50;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}header{height:66px}.brand-name{font-size:22px}.brand-tag{font-size:8px}.logo{width:40px;height:40px}.nav-btn{padding:9px 10px;font-size:11px}.nav-btn .word{display:none}.hero{padding-top:18px}.feature{padding:27px 23px 18px;grid-template-columns:1fr;min-height:0;border-radius:17px}.feature h1{font-size:42px}.feature p{font-size:12px}.feature-art{height:205px;margin-top:7px}.silhouette{transform:scale(.78)}.silhouette.back{transform:translateX(-60px) scale(.67)}.silhouette.front{transform:translateX(43px) scale(.83)}.section-top{align-items:flex-start;flex-direction:column}.section-top h2{font-size:24px}.search{width:100%}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.game-cover{height:205px}.cover-icon{font-size:66px}.game-info{padding:9px 10px 11px}.game-actions{display:none}.play-round{width:30px;height:30px}.game-card .game-cover .heart-btn{width:30px;height:30px;left:auto;right:10px}.game-title{font-size:15px;line-height:1.25}.game-desc{display:none}.game-foot{display:none}.foot{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.game-grid{gap:8px}.game-cover{height:180px}.game-title{font-size:15px}.game-info{padding:9px}.feature h1{font-size:36px}}
+</style>
+
+<style id="kahani-warm-theme">
+:root{--bg:#24170e;--panel:#382516;--panel2:#4a301a;--line:#76502a;--text:#fff5df;--muted:#d0b995;--gold:#ffd15c;--pink:#f0bd55;--purple:#bd8844}
+body{background:radial-gradient(ellipse at 50% -15%,#65421e 0%,#302012 48%,#21150d 100%);color:#fff5df}
+header{background:rgba(42,27,15,.94);border-bottom-color:#76502a}
+.logo{background:linear-gradient(145deg,#e8b84d,#8d5420);box-shadow:0 7px 22px #0007}
+.brand-tag{color:#e2c58f}
+.nav-btn{background:#49301b;border-color:#80572c;color:#fff0ce}
+.nav-btn.active,.nav-btn:hover{border-color:#ffd15c;background:#68451f}
+.feature{border-color:#a87532;background:radial-gradient(ellipse at 78% 35%,#b47a32 0%,transparent 38%),linear-gradient(110deg,#583719 0%,#70471e 48%,#352012 100%);box-shadow:0 20px 60px #0007}
+.feature:before{background:linear-gradient(90deg,rgba(35,21,11,.12),transparent 65%),radial-gradient(circle at 85% 80%,#ffd15c30,transparent 25%)}
+.overline,.eyebrow{color:#ffd15c}.feature h1 em{color:#ffda78}
+.feature p{color:#f0dfbf}.pill{border-color:#ffe0a04a;background:#2c1b0b55;color:#ffedc7}
+.play-btn{background:linear-gradient(135deg,#ffe58a,#d99a32);color:#38220c}
+.search input{background:#3a2819;border-color:#78532e;color:#fff5df}.search input:focus{border-color:#ffd15c}
+.cat{background:#3a2819;border-color:#74502c;color:#ead3aa}.cat.active,.cat:hover{background:#a56b24;border-color:#ffd15c;color:#fff8e5}
+.game-card{background:linear-gradient(155deg,#49301c,#302012);border-color:#76502a}
+.game-card:hover{border-color:#e5b64d;box-shadow:0 15px 35px #0007}
+.game-cover:before,.game-cover:after{border-color:#ffe3a044}
+.game-info{background:linear-gradient(180deg,#49301c,#382516)}
+.game-title{color:#fff1d2}
+.play-round{background:linear-gradient(145deg,#fff0a5,#e4a52f);color:#38220c;border-color:#ffe8a2;box-shadow:0 4px 13px #0008}
+.game-card .game-cover .heart-btn{background:linear-gradient(145deg,#65431f,#3c2818);border-color:#e3b64f;color:#ffdc75}
+.game-card .game-cover .heart-btn:hover{border-color:#ffe58a;color:#fff0a6}
+.game-card .game-cover .heart-btn.saved{background:linear-gradient(145deg,#f0c34f,#ad6c20);border-color:#ffe6a0;color:#38220c}
+.empty{border-color:#8a6235;color:#dfc69b}.empty strong{color:#fff1d2}
+footer{background:#2b1b10;border-top-color:#684624}.foot-note{color:#d1b68b}.foot small{color:#b99b6d}
+.toast{background:#ffe28a;color:#38220c}
+@media(max-width:760px){.feature{background:radial-gradient(ellipse at 75% 35%,#9b6428 0%,transparent 45%),linear-gradient(145deg,#583719,#302012)}}
 </style>
 </head>
 <body>
