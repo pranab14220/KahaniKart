@@ -185,5 +185,5 @@ $('sfxToggle').onclick=()=>{sfxOn=!sfxOn;$('sfxToggle').textContent='♪ SFX '+(
 function readAudio(input,key,audio){let f=input.files[0];if(!f)return;fileToData(f,v=>{if(key==='musicUrl')musicUrl=v;else sfxUrl=v;$(audio).src=v;if(key==='musicUrl')showPreview();scheduleAutoSave();toast('Audio uploaded')})}
 $('musicUpload').onchange=()=>readAudio($('musicUpload'),'musicUrl','music');$('sfxUpload').onchange=()=>readAudio($('sfxUpload'),'sfxUrl','sfx');
 $('saveBtn').onclick=()=>save();$('saveGame').onclick=()=>save('kahaniKartPlayerSave');document.querySelectorAll('#tab-details input,#tab-details textarea,#tab-details select').forEach(el=>{el.addEventListener('input',scheduleAutoSave);el.addEventListener('change',scheduleAutoSave)});$('loadGame').onclick=()=>load('kahaniKartPlayerSave');
-renderBlocks();showPreview();
+if(localStorage.getItem('kahaniKartStudioDraft')){load('kahaniKartStudioDraft')}else{renderBlocks();showPreview()}
 </script></body></html>
