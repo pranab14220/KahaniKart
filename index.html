@@ -83,11 +83,31 @@ footer{background:#ead6a3;border-top:1px solid #c5a466}.foot-logo{color:#4b2e18}
 .toast{background:#68401f;color:#fff0c8}
 @media(max-width:760px){.feature{background:radial-gradient(ellipse at 75% 35%,#d6ad61 0%,transparent 45%),linear-gradient(145deg,#f2d99c,#dfc080)}}
 </style>
+
+<style id="kahani-nav-polish">
+.nav-right{display:flex;align-items:center;gap:9px}
+.nav-btn{width:112px;height:56px;min-width:112px;padding:6px 9px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c5a66d;border-radius:14px;background:linear-gradient(145deg,#fff5d8,#ead6a5);color:#57371c;font-size:11px;font-weight:800;line-height:1.15;box-shadow:0 3px 9px #72502718;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.nav-btn .nav-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-family:Georgia,serif;font-size:27px;line-height:1;color:#805027}
+.nav-btn .word{display:inline-block;font-size:11px;letter-spacing:.1px;text-align:left}
+.nav-btn:hover,.nav-btn.active{transform:translateY(-2px);border-color:#9a642c;background:linear-gradient(145deg,#f8e6b6,#e3c47d);box-shadow:0 6px 14px #72502725;color:#402510}
+.nav-btn:focus-visible{outline:3px solid #bd8a43;outline-offset:2px}
+@media(max-width:760px){
+ .nav-right{gap:6px}
+ .nav-btn{width:46px;height:44px;min-width:46px;padding:4px;border-radius:12px;gap:0}
+ .nav-btn .word{display:none}
+ .nav-btn .nav-icon{font-size:26px}
+}
+@media(max-width:380px){
+ .nav-btn{width:42px;height:42px;min-width:42px}
+ .nav-btn .nav-icon{font-size:24px}
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="./"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 7c5-1 9 0 12 3v17c-3-3-7-4-12-3V7Zm24 0c-5-1-9 0-12 3v17c3-3 7-4 12-3V7Z" stroke="#fff0df" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 10v17M8 12h5m-5 4h5m6-4h5m-5 4h5" stroke="#e5ad70" stroke-width="1.5" stroke-linecap="round"/></svg></div><div><div class="brand-name">Kahani<span>Kart</span></div><div class="brand-tag">Your choices. Your story.</div></div></a>
-<div class="nav-right"><a class="nav-btn" href="studio.html">✦ Creator Studio</a><button class="nav-btn" id="savedBtn">♡ <span class="word">My Library</span></button><button class="nav-btn" id="lastReadBtn">◷ <span class="word">Continue</span></button></div>
+<div class="nav-right"><a class="nav-btn" href="studio.html"><span class="nav-icon" aria-hidden="true">✦</span><span class="word">Creator<br>Studio</span></a><button class="nav-btn" id="savedBtn"><span class="nav-icon" aria-hidden="true">♡</span><span class="word">My Library</span></button><button class="nav-btn" id="lastReadBtn"><span class="nav-icon" aria-hidden="true">◷</span><span class="word">Continue</span></button></div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="feature">
