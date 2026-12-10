@@ -175,7 +175,7 @@ let autoSaveTimer;function flushAutoSave(){clearTimeout(autoSaveTimer);try{const
 function load(key='kahaniKartStudioDraft'){try{let d=JSON.parse(localStorage.getItem(key)||'null');if(!d){toast('Saved draft nahi mila');return}$('gameName').value=d.name||'';$('gameDesc').value=d.desc||'';$('genre').value=d.genre||'Drama';$('language').value=d.language||'Hindi';blocks=d.blocks||blocks;musicUrl=d.musicUrl||'';sfxUrl=d.sfxUrl||'';$('music').src=musicUrl;$('sfx').src=sfxUrl;current=Math.max(0,Math.min(Number(d.current)||0,blocks.length-1));renderBlocks();showPreview();toast('Draft loaded')}catch(e){toast('Load nahi ho paya')}}
 document.querySelectorAll('.navitem').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-'+btn.dataset.tab);if(btn.dataset.tab==='play')showPreview()});
 $('addBlock').onclick=addBlock;$('addBlockTop').onclick=addBlock;
-$('previewBtn').onclick=()=>{document.querySelector('[data-tab="play"]').click();showPreview()};
+$('previewBtn').onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-play');document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));showPreview();$('previewWrap').scrollIntoView({behavior:'smooth',block:'start'})};
 $('fullBtn').onclick=()=>{$('previewWrap').requestFullscreen?.()};
 $('preview').onclick=e=>{if(e.target.closest('button'))return;hidden=!hidden;$('previewWrap').classList.toggle('hidden-ui',hidden);$('hideUi').textContent=hidden?'◉ Show UI':'◉ Hide UI'};
 $('hideUi').onclick=()=>{hidden=!hidden;$('previewWrap').classList.toggle('hidden-ui',hidden);$('hideUi').textContent=hidden?'◉ Show UI':'◉ Hide UI'};
