@@ -159,6 +159,23 @@ body{background:#f6e9c3;color:#4b2e18;background-image:radial-gradient(ellipse a
 .preview-editor .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .preview-editor .editor-actions button{border:1px solid #bd995a;background:#ead39b;color:#603c1c;border-radius:8px;padding:10px 12px;font-weight:800}
 @media(max-width:520px){.preview-head-actions .btn{padding:8px 10px;font-size:11px}.preview-editor .editor-choice{grid-template-columns:minmax(0,1fr) 112px 34px;gap:5px}.preview-editor .editor-choice input,.preview-editor .editor-choice select{padding:8px 6px;font-size:11px}}
+</style><style id="kahani-inline-story-editor">
+#previewWrap{position:relative}
+#preview{background-color:#252329}
+.preview-editor{background:rgba(35,31,34,.94)!important;color:#f6e9c3!important;border-color:#8c7048!important}
+.preview-editor>summary{color:#f1d69e!important}
+.preview-editor-body{display:grid;gap:12px}
+.live-edit-section{background:rgba(255,245,218,.07);border:1px solid rgba(225,190,125,.35);border-radius:10px;padding:11px;display:grid;gap:8px}
+.live-edit-section>label{font-weight:800;color:#f1d69e}
+.live-edit-section input:not([type=checkbox]),.live-edit-section textarea,.live-edit-section select{width:100%;box-sizing:border-box;background:#f9edcf;color:#4b2e18;border:1px solid #bd995a;border-radius:7px;padding:10px;font:inherit}
+.live-edit-section textarea{min-height:76px}
+.live-dialogue-card{background:rgba(255,245,218,.06);border:1px solid rgba(225,190,125,.24);border-radius:8px;padding:9px;display:grid;gap:7px;margin-bottom:8px}
+.live-dialogue-top{display:flex;justify-content:space-between;align-items:center;color:#f1d69e}
+.live-dialogue-top button,.live-edit-section button{border:1px solid #bd995a;background:#ead39b;color:#603c1c;border-radius:7px;padding:7px 10px;font-weight:700}
+.live-next-label{font-size:12px;color:#f6e9c3;display:flex;align-items:center;gap:7px}
+.preview-dialogue-line{margin:3px 0}
+#preview .line{white-space:normal}
+@media(max-width:520px){.preview-editor-body{gap:9px}.live-edit-section{padding:9px}}
 </style></head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
@@ -252,29 +269,51 @@ function updateSceneCard(i){let card=document.querySelectorAll('.block')[i],b=bl
 function quickAddChoice(i){let b=blocks[i];b.choices.push({text:'New choice',target:(i+1)<blocks.length?i+1:-1});renderBlocks();let card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'});scheduleAutoSave()}
 function openScenePreview(i){current=i;showPreview();document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-play');document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));$('previewWrap').scrollIntoView({behavior:'smooth',block:'start'});scheduleAutoSave()}
 
+
+function ensureLines(b){
+ if(!Array.isArray(b.lines)||!b.lines.length)b.lines=[{type:b.speaker==='Character'?'Character':'Narrator',name:b.charName||'',text:b.text||'',image:b.char||'',next:false}];
+ b.lines.forEach(x=>{if(typeof x.next!=='boolean')x.next=false});
+ return b.lines;
+}
 function renderPreviewEditor(){
- const b=blocks[current]||blocks[0],body=$('previewEditorBody');
- const sceneOptions=blocks.map((_,i)=>'<option value="'+i+'">Scene '+(i+1)+' — '+esc((blocks[i].text||'Empty scene').replace(/\\s+/g,' ').slice(0,24))+'</option>').join('');
- body.innerHTML='<div class="field"><label>Background Image / GIF URL</label><input data-live-edit="bg" value="'+esc(b.bg||'')+'" placeholder="Background image URL"></div>'+
- '<div class="field"><label>Character Image / GIF URL</label><input data-live-edit="char" value="'+esc(b.char||'')+'" placeholder="Character image URL"></div>'+
- '<div class="field"><label>Character Name</label><input data-live-edit="charName" value="'+esc(b.charName||'')+'" placeholder="Character name"></div>'+
- '<div class="field"><label>Line Type</label><select data-live-edit="speaker"><option value="Narrator" '+(b.speaker!=='Character'?'selected':'')+'>Narrator / Incident Line</option><option value="Character" '+(b.speaker==='Character'?'selected':'')+'>Character Dialogue</option></select></div>'+
- '<div class="field"><label>Story Line / Dialogue</label><textarea data-live-edit="text">'+esc(b.text||'')+'</textarea></div>'+
- '<div class="field"><label>Choices and Destinations</label><div id="liveChoiceRows">'+(b.choices||[]).map((choice,j)=>'<div class="editor-choice" data-live-choice="'+j+'"><input data-choice-text="'+j+'" value="'+esc(choice.text||'')+'" placeholder="Choice text"><select data-choice-target="'+j+'"><option value="-1" '+(Number(choice.target)<0?'selected':'')+'>End Game</option>'+sceneOptions.replace('value="'+Number(choice.target)+'"','value="'+Number(choice.target)+'" selected')+'</select><button type="button" data-choice-remove="'+j+'" aria-label="Remove choice">×</button></div>').join('')+'</div></div>'+
- '<div class="editor-actions"><button type="button" id="liveAddChoice">＋ Add Choice</button><button type="button" id="liveAddScene">＋ Add Scene</button><button type="button" id="liveOpenBuilder">Advanced Scene Builder</button></div>';
- body.querySelectorAll('[data-live-edit]').forEach(el=>{const update=()=>{b[el.dataset.liveEdit]=el.value;showPreview(false);scheduleAutoSave()};el.addEventListener('input',update);el.addEventListener('change',update)});
+ const b=blocks[current]||blocks[0],body=$('previewEditorBody'),lines=ensureLines(b);
+ const sceneOptions=blocks.map((_,i)=>'<option value="'+i+'">Scene '+(i+1)+'</option>').join('');
+ body.innerHTML='<div class="live-edit-section"><label>Background Image / GIF URL</label><input data-live-edit="bg" value="'+esc(b.bg||'')+'" placeholder="Paste direct image/GIF link"></div>'+
+ '<div class="live-edit-section"><label>Dialogue Entries</label><div id="liveDialogueRows">'+lines.map((line,j)=>'<div class="live-dialogue-card" data-line="'+j+'"><div class="live-dialogue-top"><strong>Dialogue '+(j+1)+'</strong><button type="button" data-line-remove="'+j+'">×</button></div><select data-line-type="'+j+'"><option value="Narrator" '+(line.type!=='Character'?'selected':'')+'>Story Line / Narrator</option><option value="Character" '+(line.type==='Character'?'selected':'')+'>Character Dialogue</option></select><input data-line-name="'+j+'" value="'+esc(line.name||'')+'" placeholder="Character name (if dialogue)"><textarea data-line-text="'+j+'" placeholder="Write story line or dialogue">'+esc(line.text||'')+'</textarea><input data-line-image="'+j+'" value="'+esc(line.image||'')+'" placeholder="Character reaction image URL (optional)"><label class="live-next-label"><input type="checkbox" data-line-next="'+j+'" '+(line.next?'checked':'')+'> Show following dialogue after Next button</label></div>').join('')+'</div><button type="button" id="liveAddDialogue">＋ Add Story Line / Dialogue</button></div>'+
+ '<div class="live-edit-section"><label>Choices</label><div id="liveChoiceRows">'+(b.choices||[]).map((choice,j)=>'<div class="editor-choice"><input data-choice-text="'+j+'" value="'+esc(choice.text||'')+'" placeholder="Choice text"><select data-choice-target="'+j+'"><option value="-1" '+(Number(choice.target)<0?'selected':'')+'>End Game</option>'+sceneOptions.replace('value="'+Number(choice.target)+'"','value="'+Number(choice.target)+'" selected')+'</select><button type="button" data-choice-remove="'+j+'">×</button></div>').join('')+'</div><button type="button" id="liveAddChoice">＋ Add Choice</button></div>'+
+ '<div class="editor-actions"><button type="button" id="liveAddScene">＋ Create New Scene</button><button type="button" id="liveOpenBuilder">Advanced Story Builder</button></div>';
+ body.querySelectorAll('[data-live-edit]').forEach(el=>el.addEventListener('input',()=>{b[el.dataset.liveEdit]=el.value;showPreview(false);scheduleAutoSave()}));
+ body.querySelectorAll('[data-line-type],[data-line-name],[data-line-text],[data-line-image],[data-line-next]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{let j=Number(el.dataset.lineType??el.dataset.lineName??el.dataset.lineText??el.dataset.lineImage??el.dataset.lineNext);let line=lines[j];if(el.dataset.lineType!==undefined)line.type=el.value;if(el.dataset.lineName!==undefined)line.name=el.value;if(el.dataset.lineText!==undefined)line.text=el.value;if(el.dataset.lineImage!==undefined)line.image=el.value;if(el.dataset.lineNext!==undefined)line.next=el.checked;showPreview(false);scheduleAutoSave()}));
+ body.querySelectorAll('[data-line-remove]').forEach(el=>el.onclick=()=>{if(lines.length<=1){toast('Kam se kam ek dialogue rakhein');return}lines.splice(Number(el.dataset.lineRemove),1);renderPreviewEditor();showPreview(false);scheduleAutoSave()});
+ $('liveAddDialogue').onclick=()=>{lines.push({type:'Narrator',name:'',text:'',image:'',next:false});renderPreviewEditor();showPreview(false);scheduleAutoSave()};
  body.querySelectorAll('[data-choice-text]').forEach(el=>el.addEventListener('input',()=>{b.choices[Number(el.dataset.choiceText)].text=el.value;showPreview(false);scheduleAutoSave()}));
  body.querySelectorAll('[data-choice-target]').forEach(el=>el.addEventListener('change',()=>{b.choices[Number(el.dataset.choiceTarget)].target=Number(el.value);showPreview(false);scheduleAutoSave()}));
  body.querySelectorAll('[data-choice-remove]').forEach(el=>el.onclick=()=>{b.choices.splice(Number(el.dataset.choiceRemove),1);renderPreviewEditor();showPreview(false);scheduleAutoSave()});
  $('liveAddChoice').onclick=()=>{b.choices.push({text:'New choice',target:current+1<blocks.length?current+1:-1});renderPreviewEditor();showPreview(false);scheduleAutoSave()};
- $('liveAddScene').onclick=()=>{addBlock();showPreview(false);$('previewEditor').open=true;renderPreviewEditor();document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-play');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.tab==='play'));};
+ $('liveAddScene').onclick=()=>{addBlock();showPreview(false);$('previewEditor').open=true;renderPreviewEditor()};
  $('liveOpenBuilder').onclick=()=>{document.querySelector('[data-tab="builder"]').click();const card=document.querySelectorAll('.block')[current];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})};
 }
+
 $('editSceneBtn').onclick=()=>{const panel=$('previewEditor');panel.open=!panel.open;if(panel.open)renderPreviewEditor();$('editSceneBtn').textContent=panel.open?'✓ Close Editor':'✎ Edit Scene'};
 $('previewEditor').addEventListener('toggle',()=>{$('editSceneBtn').textContent=$('previewEditor').open?'✓ Close Editor':'✎ Edit Scene';if($('previewEditor').open)renderPreviewEditor()});
 
 function addMedia(url,cls,parent){if(!url)return;let el=document.createElement('img');el.onerror=()=>{el.remove();toast('Image load nahi hui. Direct public image URL aur supported format check karein')};el.className=cls;el.src=url;parent.append(el)}
-function showPreview(refreshEditor=true){let b=blocks[current]||blocks[0];let sceneMusic=b.bgm||musicUrl;if($('music').src!==new URL(sceneMusic||'about:blank',location.href).href && sceneMusic){$('music').src=sceneMusic;if(musicOn)$('music').play().catch(()=>{})}else if(!sceneMusic){$('music').pause();$('music').removeAttribute('src')}$('preview').querySelectorAll('.bgimg,.char').forEach(x=>x.remove());if(b.bg)addMedia(b.bg,'bgimg',$('preview'));if(b.char)addMedia(b.char,'char',$('preview'));$('speaker').textContent=b.speaker==='Character'?(b.charName||'Character'):'Narrator';$('lineText').textContent=b.text;$('choicePreview').innerHTML='';b.choices.forEach(c=>{if(!c.text.trim())return;let btn=document.createElement('button');btn.className='choice';btn.textContent=c.text;btn.onclick=e=>{e.stopPropagation();if(sfxOn&&sfxUrl){$('sfx').currentTime=0;$('sfx').play().catch(()=>{})}if(c.target>=0&&c.target<blocks.length){current=c.target;showPreview()}else toast('Story End')};$('choicePreview').append(btn)});if(refreshEditor&&$('previewEditor')?.open)renderPreviewEditor()}
+
+function showPreview(refreshEditor=true){
+ let b=blocks[current]||blocks[0],sceneMusic=b.bgm||musicUrl;
+ if(sceneMusic){if($('music').getAttribute('src')!==sceneMusic){$('music').src=sceneMusic;if(musicOn)$('music').play().catch(()=>{})}}else{$('music').pause();$('music').removeAttribute('src')}
+ $('preview').querySelectorAll('.bgimg,.char').forEach(x=>x.remove());
+ if(b.bg)addMedia(b.bg,'bgimg',$('preview'));
+ const lines=ensureLines(b),dialogue=$('preview').querySelector('.dialogue');
+ $('speaker').textContent=lines[0]?.type==='Character'?(lines[0].name||'Character'):'Narrator';
+ $('lineText').innerHTML=lines.map((line,i)=>'<div class="preview-dialogue-line">'+(line.type==='Character'?'<strong>'+esc(line.name||'Character')+':</strong> ':'')+esc(line.text||'')+'</div>').join('');
+ const oldChar=$('preview').querySelector('.char');if(oldChar)oldChar.remove();
+ const lastImage=[...lines].reverse().find(x=>x.image)?.image||b.char;
+ if(lastImage)addMedia(lastImage,'char',$('preview'));
+ $('choicePreview').innerHTML='';
+ (b.choices||[]).forEach(choice=>{if(!choice.text?.trim())return;let btn=document.createElement('button');btn.className='choice';btn.textContent=choice.text;btn.onclick=e=>{e.stopPropagation();if(sfxOn&&sfxUrl){$('sfx').currentTime=0;$('sfx').play().catch(()=>{})}if(choice.target>=0&&choice.target<blocks.length){current=choice.target;showPreview()}else toast('Story End')};$('choicePreview').append(btn)});
+ if(refreshEditor&&$('previewEditor')?.open)renderPreviewEditor()
+}
 function refreshPreviewIfCurrent(i){if(i===current)showPreview()}
 function addBlock(){blocks.push({bg:'',char:'',bgm:'',charName:'',speaker:'Narrator',text:'Nayi story line likhein...',choices:[]});current=blocks.length-1;renderBlocks();document.querySelectorAll('.block').forEach((card,i)=>card.classList.toggle('collapsed',i!==current));scheduleAutoSave();toast('New scene added — yahin edit karein')}
 function draft(){return {name:$('gameName').value,desc:$('gameDesc').value,genre:$('genre').value,language:$('language').value,blocks,musicUrl,sfxUrl,current}}
