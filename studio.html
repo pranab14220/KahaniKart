@@ -207,10 +207,7 @@ function finishSceneDrag(){
  const oldBlocks=blocks.slice(),oldCurrent=current;
  const newPositionByOldIndex=[];ordered.forEach((oldIndex,newIndex)=>newPositionByOldIndex[oldIndex]=newIndex);
  blocks=ordered.map(oldIndex=>oldBlocks[oldIndex]);
- blocks.forEach(b=>(b.choices||[]).forEach(choice=>{
-  const target=Number(choice.target);
-  if(target>=0&&target<newPositionByOldIndex.length)choice.target=newPositionByOldIndex[target];
- }));
+ // Keep each choice's saved destination index unchanged. Makers can edit routes manually.
  current=newPositionByOldIndex[oldCurrent]??0;
  renderBlocks();scheduleAutoSave();toast('Scene order updated');
 }
