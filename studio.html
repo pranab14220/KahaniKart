@@ -324,7 +324,7 @@ document.querySelectorAll('.navitem').forEach(btn=>btn.onclick=()=>{document.que
 $('addBlock').onclick=addBlock;$('addBlockTop').onclick=addBlock;
 $('previewBtn').onclick=()=>openScenePreview(current);
 $('fullBtn').onclick=()=>{$('previewWrap').requestFullscreen?.()};
-$('preview').onclick=e=>{if(e.target.closest('button'))return;hidden=!hidden;$('previewWrap').classList.toggle('hidden-ui',hidden);$('hideUi').textContent=hidden?'◉ Show UI':'◉ Hide UI'};
+$('preview').onclick=e=>{if(e.target.closest('button'))return;if(e.target.closest('.bgimg')||e.target===$('preview')){$('previewEditor').open=true;renderPreviewEditor();setTimeout(()=>$('previewEditorBody').querySelector('[data-live-edit="bg"]')?.focus(),0);return}hidden=!hidden;$('previewWrap').classList.toggle('hidden-ui',hidden);$('hideUi').textContent=hidden?'◉ Show UI':'◉ Hide UI'};
 $('hideUi').onclick=()=>{hidden=!hidden;$('previewWrap').classList.toggle('hidden-ui',hidden);$('hideUi').textContent=hidden?'◉ Show UI':'◉ Hide UI'};
 $('prevLine').onclick=()=>{current=Math.max(0,current-1);showPreview()};
 $('musicToggle').onclick=()=>{musicOn=!musicOn;$('musicToggle').textContent='♫ Music '+(musicOn?'ON':'OFF');if(!musicOn)$('music').pause();else {let active=blocks[current]?.bgm||musicUrl;if(active){$('music').src=active;$('music').play().catch(()=>{})}}};
