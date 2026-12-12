@@ -267,7 +267,7 @@ function renderPreviewEditor(){
  body.querySelectorAll('[data-choice-target]').forEach(el=>el.addEventListener('change',()=>{b.choices[Number(el.dataset.choiceTarget)].target=Number(el.value);showPreview(false);scheduleAutoSave()}));
  body.querySelectorAll('[data-choice-remove]').forEach(el=>el.onclick=()=>{b.choices.splice(Number(el.dataset.choiceRemove),1);renderPreviewEditor();showPreview(false);scheduleAutoSave()});
  $('liveAddChoice').onclick=()=>{b.choices.push({text:'New choice',target:current+1<blocks.length?current+1:-1});renderPreviewEditor();showPreview(false);scheduleAutoSave()};
- $('liveAddScene').onclick=()=>{addBlock();$('previewEditor').open=true;renderPreviewEditor();document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-play');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.tab==='play'));};
+ $('liveAddScene').onclick=()=>{addBlock();showPreview(false);$('previewEditor').open=true;renderPreviewEditor();document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-play');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.tab==='play'));};
  $('liveOpenBuilder').onclick=()=>{document.querySelector('[data-tab="builder"]').click();const card=document.querySelectorAll('.block')[current];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})};
 }
 $('editSceneBtn').onclick=()=>{const panel=$('previewEditor');panel.open=!panel.open;if(panel.open)renderPreviewEditor();$('editSceneBtn').textContent=panel.open?'✓ Close Editor':'✎ Edit Scene'};
