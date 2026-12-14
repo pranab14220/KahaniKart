@@ -224,6 +224,31 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
 .editor-choice{align-items:start}
 .editor-choice select{min-width:0}
 @media(max-width:600px){.connector-scene-info{font-size:12px}}
+</style><style id="kahani-connector-layout-fix">
+/* Choice connector: keep delete control compact; put destination summary on its own row. */
+.preview-editor .editor-choice{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(125px,.8fr) 38px;
+ grid-template-rows:auto auto;
+ align-items:center;
+ gap:7px;
+}
+.preview-editor .editor-choice input{grid-column:1;grid-row:1;min-width:0;width:100%;box-sizing:border-box}
+.preview-editor .editor-choice select{grid-column:2;grid-row:1;min-width:0;width:100%;box-sizing:border-box}
+.preview-editor .editor-choice button{
+ grid-column:3;grid-row:1;
+ width:38px!important;min-width:38px!important;height:38px;
+ padding:0!important;display:flex;align-items:center;justify-content:center;
+ font-size:18px;line-height:1;
+}
+.preview-editor .editor-choice .connector-scene-info{
+ grid-column:1/-1;grid-row:2;
+ min-width:0;padding:2px 4px 4px;overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+ .preview-editor .editor-choice{grid-template-columns:minmax(0,1fr) 112px 36px;gap:5px}
+ .preview-editor .editor-choice button{width:36px!important;min-width:36px!important;height:36px}
+}
 </style></head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
