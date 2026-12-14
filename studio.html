@@ -219,7 +219,12 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
  .float-actions{bottom:8px!important}
 }
 </style>
-</head>
+<style id="kahani-scene-connector-details">
+.connector-scene-info{display:block;grid-column:1/-1;color:#72502c;font-size:13px;line-height:1.45;padding:2px 4px 5px;overflow-wrap:anywhere}
+.editor-choice{align-items:start}
+.editor-choice select{min-width:0}
+@media(max-width:600px){.connector-scene-info{font-size:12px}}
+</style></head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
 <div class="layout"><aside class="side" aria-label="Studio sections"><h3>Game Builder</h3><button class="navitem active" data-tab="editor" aria-label="Main Editor" title="Main Editor"><span aria-hidden="true">✎</span></button><button class="navitem" data-tab="play" aria-label="Live Preview" title="Live Preview"><span aria-hidden="true">▶</span></button><button class="navitem" data-tab="builder" aria-label="Advanced Story Builder" title="Advanced Story Builder"><span aria-hidden="true">✦</span></button><button class="navitem" data-tab="details" aria-label="Game Details" title="Game Details"><span aria-hidden="true">⚙</span></button></aside>
@@ -319,14 +324,28 @@ function ensureLines(b){
  b.lines.forEach(x=>{if(typeof x.next!=='boolean')x.next=false});
  return b.lines;
 }
+function sceneConnectorLabel(index){
+ const scene=blocks[index];if(!scene)return 'Scene unavailable';
+ const lines=ensureLines(scene).filter(x=>String(x.text||'').trim());
+ if(!lines.length)return 'Scene '+(index+1)+' — No dialogue added yet';
+ const parts=lines.slice(0,3).map(line=>{
+  const who=line.type==='Character'?(line.name||'Character'):'Narrator';
+  const snippet=String(line.text||'').replace(/\\s+/g,' ').trim();
+  return who+': “'+snippet.slice(0,58)+(snippet.length>58?'…':'')+'”';
+ });
+ return 'Scene '+(index+1)+' — '+parts.join(' / ')+(lines.length>3?' / +'+(lines.length-3)+' more lines':'');
+}
+function connectorInfo(target){
+ const n=Number(target);return n>=0&&n<blocks.length?sceneConnectorLabel(n):'End Game — story yahin khatam hogi';
+}
 function renderPreviewEditor(){
  const b=blocks[current]||blocks[0],body=$('previewEditorBody'),lines=ensureLines(b);
- const sceneOptions=blocks.map((_,i)=>'<option value="'+i+'">Scene '+(i+1)+'</option>').join('');
+ const sceneOptions=blocks.map((_,i)=>'<option value="'+i+'">'+esc(sceneConnectorLabel(i))+'</option>').join('');
  const quick='<div class="live-quickbar"><button type="button" id="liveUndo">↶ Undo</button><button type="button" id="liveRedo">↷ Redo</button><button type="button" id="liveTestHere">▶ Test From Here</button></div><div class="live-scene-nav">'+blocks.map((_,i)=>'<button type="button" data-scene-jump="'+i+'" class="'+(i===current?'active':'')+'">Scene '+(i+1)+'</button>').join('')+'</div><div class="live-validation" id="liveValidation"></div>';
 
  body.innerHTML=quick+'<div class="live-edit-section"><label>Background Image / GIF URL</label><input data-live-edit="bg" value="'+esc(b.bg||'')+'" placeholder="Paste direct image/GIF link"></div>'+
  '<div class="live-edit-section"><label>Dialogue Entries</label><div id="liveDialogueRows">'+lines.map((line,j)=>'<div class="live-dialogue-card" data-line="'+j+'"><div class="live-dialogue-top"><strong>Dialogue '+(j+1)+'</strong><span class="live-dialogue-tools"><button type="button" data-line-up="'+j+'">↑</button><button type="button" data-line-down="'+j+'">↓</button><button type="button" data-line-duplicate="'+j+'">⧉</button><button type="button" data-line-remove="'+j+'">×</button></span></div><select data-line-type="'+j+'"><option value="Narrator" '+(line.type!=='Character'?'selected':'')+'>Story Line / Narrator</option><option value="Character" '+(line.type==='Character'?'selected':'')+'>Character Dialogue</option></select><input data-line-name="'+j+'" value="'+esc(line.name||'')+'" placeholder="Character name (if dialogue)"><textarea data-line-text="'+j+'" placeholder="Write story line or dialogue">'+esc(line.text||'')+'</textarea><input data-line-image="'+j+'" value="'+esc(line.image||'')+'" placeholder="Character reaction image URL (optional)"><label class="live-next-label"><input type="checkbox" data-line-next="'+j+'" '+(line.next?'checked':'')+'> Show following dialogue after Next button</label></div>').join('')+'</div><button type="button" id="liveAddDialogue">＋ Add Story Line / Dialogue</button></div>'+
- '<div class="live-edit-section"><label>Choices</label><div id="liveChoiceRows">'+(b.choices||[]).map((choice,j)=>'<div class="editor-choice"><input data-choice-text="'+j+'" value="'+esc(choice.text||'')+'" placeholder="Choice text"><select data-choice-target="'+j+'"><option value="-1" '+(Number(choice.target)<0?'selected':'')+'>End Game</option>'+sceneOptions.replace('value="'+Number(choice.target)+'"','value="'+Number(choice.target)+'" selected')+'</select><button type="button" data-choice-remove="'+j+'">×</button></div>').join('')+'</div><button type="button" id="liveAddChoice">＋ Add Choice</button></div>'+
+ '<div class="live-edit-section"><label>Choices</label><div id="liveChoiceRows">'+(b.choices||[]).map((choice,j)=>'<div class="editor-choice"><input data-choice-text="'+j+'" value="'+esc(choice.text||'')+'" placeholder="Choice text"><select data-choice-target="'+j+'"><option value="-1" '+(Number(choice.target)<0?'selected':'')+'>End Game</option>'+sceneOptions.replace('value="'+Number(choice.target)+'"','value="'+Number(choice.target)+'" selected')+'</select><small class="connector-scene-info" data-choice-info="'+j+'">'+esc(connectorInfo(choice.target))+'</small><button type="button" data-choice-remove="'+j+'">×</button></div>').join('')+'</div><button type="button" id="liveAddChoice">＋ Add Choice</button></div>'+
  '<div class="editor-actions"><button type="button" id="liveAddScene">＋ Create New Scene</button><button type="button" id="liveOpenBuilder">Advanced Story Builder</button></div>';
  body.querySelectorAll('[data-live-edit]').forEach(el=>el.addEventListener('input',()=>{b[el.dataset.liveEdit]=el.value;showPreview(false);scheduleAutoSave()}));
  body.querySelectorAll('[data-line-type],[data-line-name],[data-line-text],[data-line-image],[data-line-next]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{let j=Number(el.dataset.lineType??el.dataset.lineName??el.dataset.lineText??el.dataset.lineImage??el.dataset.lineNext);let line=lines[j];if(el.dataset.lineType!==undefined)line.type=el.value;if(el.dataset.lineName!==undefined)line.name=el.value;if(el.dataset.lineText!==undefined)line.text=el.value;if(el.dataset.lineImage!==undefined)line.image=el.value;if(el.dataset.lineNext!==undefined)line.next=el.checked;showPreview(false);scheduleAutoSave()}));
@@ -344,7 +363,7 @@ function renderPreviewEditor(){
  body.querySelectorAll('[data-line-remove]').forEach(el=>el.onclick=()=>{if(lines.length<=1){toast('Kam se kam ek dialogue rakhein');return}lines.splice(Number(el.dataset.lineRemove),1);renderPreviewEditor();showPreview(false);scheduleAutoSave()});
  $('liveAddDialogue').onclick=()=>{lines.push({type:'Narrator',name:'',text:'',image:'',next:false});renderPreviewEditor();showPreview(false);scheduleAutoSave()};
  body.querySelectorAll('[data-choice-text]').forEach(el=>el.addEventListener('input',()=>{b.choices[Number(el.dataset.choiceText)].text=el.value;showPreview(false);scheduleAutoSave()}));
- body.querySelectorAll('[data-choice-target]').forEach(el=>el.addEventListener('change',()=>{b.choices[Number(el.dataset.choiceTarget)].target=Number(el.value);showPreview(false);scheduleAutoSave()}));
+ body.querySelectorAll('[data-choice-target]').forEach(el=>el.addEventListener('change',()=>{const j=Number(el.dataset.choiceTarget);b.choices[j].target=Number(el.value);const info=body.querySelector('[data-choice-info="'+j+'"]');if(info)info.textContent=connectorInfo(el.value);showPreview(false);scheduleAutoSave()}));
  body.querySelectorAll('[data-choice-remove]').forEach(el=>el.onclick=()=>{b.choices.splice(Number(el.dataset.choiceRemove),1);renderPreviewEditor();showPreview(false);scheduleAutoSave()});
  $('liveAddChoice').onclick=()=>{b.choices.push({text:'New choice',target:current+1<blocks.length?current+1:-1});renderPreviewEditor();showPreview(false);scheduleAutoSave()};
  $('liveAddScene').onclick=()=>{addBlock();showPreview(false);$('previewEditor').open=true;renderPreviewEditor()};
