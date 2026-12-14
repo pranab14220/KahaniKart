@@ -181,7 +181,45 @@ body{background:#f6e9c3;color:#4b2e18;background-image:radial-gradient(ellipse a
 </style><style id="kahani-main-editor-layout">
 #tab-editor{max-width:100%;}.preview-editor{display:block!important;border:0;background:transparent;overflow:visible;margin:0}.preview-editor>summary{display:none!important}.preview-editor-body{display:block!important}.preview-editor .live-edit-section{background:#f0dca5;border:1px solid #c6a568;border-radius:12px;padding:14px;margin:0 0 13px;box-shadow:0 3px 10px #76532612}.preview-editor .live-edit-section>label{display:block;font-weight:800;color:#684722;margin-bottom:8px;font-size:12px}.preview-editor .live-edit-section>input,.preview-editor .live-edit-section>textarea,.preview-editor .live-edit-section>select{width:100%;box-sizing:border-box;background:#fff6df;border:1px solid #c6a568;color:#4b2e18;border-radius:8px;padding:11px}.preview-editor .editor-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,180px) 36px;gap:7px;margin:8px 0}.preview-editor .editor-choice input,.preview-editor .editor-choice select{min-width:0;background:#fff6df;color:#4b2e18;border:1px solid #c6a568;border-radius:8px;padding:9px}.preview-editor .live-edit-section>button,.preview-editor .editor-actions button{border:1px solid #bd995a;background:#805027;color:#fff0c8;border-radius:8px;padding:10px 13px;font-weight:800}.preview-editor .editor-actions{display:flex;gap:8px;flex-wrap:wrap}.preview-editor .live-dialogue-card textarea{min-height:74px}.preview-editor .live-scene-nav{position:sticky;top:65px;z-index:5;background:#f6e9c3;padding:8px 0}.preview-editor .live-quickbar{position:sticky;top:62px;z-index:6;background:#f6e9c3;padding:7px 0}.preview-editor .live-quickbar button#liveTestHere{background:#805027;color:#fff0c8}
 @media(max-width:600px){.preview-editor .editor-choice{grid-template-columns:minmax(0,1fr) 112px 34px}.preview-editor .live-edit-section{padding:10px}.preview-editor .live-quickbar,.preview-editor .live-scene-nav{position:static}}
-</style></head>
+</style>
+<style id="kahani-editor-fullsite-fix">
+/* Main editor is a normal full-page workspace, never an overlay on the preview. */
+html,body{min-height:100%;width:100%;overflow-x:hidden}
+body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12% 0%,#fff9e6 0%,transparent 42%),linear-gradient(180deg,#f7edcf 0%,#f2e3bc 100%)!important;color:#4b2e18!important}
+.layout{display:block!important;min-height:calc(100vh - 62px);background:transparent!important}
+.side{display:flex;align-items:center;gap:8px;padding:9px 18px!important;background:#efe0b7!important;border:0!important;border-bottom:1px solid #c6a568!important;position:sticky;top:62px;z-index:9}
+.side h3{display:none!important}
+.navitem{width:auto!important;min-width:42px;margin:0!important;padding:9px 13px!important;text-align:center!important;color:#684b2b!important}
+.navitem.active{background:#dfc486!important;border-color:#ae7b35!important;color:#482b16!important}
+.main{width:100%!important;max-width:none!important;margin:0!important;padding:clamp(12px,2.2vw,28px)!important;padding-bottom:112px!important}
+#tab-editor{width:100%;max-width:none!important}
+#tab-editor .heading{max-width:1500px;margin:0 auto 16px}
+.preview-editor{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:auto!important;width:100%!important;max-width:1500px;margin:0 auto!important;max-height:none!important;height:auto!important;overflow:visible!important;box-shadow:none!important;backdrop-filter:none!important;background:transparent!important;color:#4b2e18!important}
+.preview-editor[open]{backdrop-filter:none!important}
+.preview-editor-body{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:0!important}
+.preview-editor .live-edit-section{width:100%;min-width:0}
+.preview-editor .live-dialogue-top{color:#684722!important}
+.preview-editor .live-dialogue-top strong{color:#684722!important}
+.preview-editor .live-scene-nav,.preview-editor .live-quickbar{position:static!important;background:transparent!important}
+.float-actions{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));justify-content:stretch;background:rgba(242,225,181,.97)!important;border:1px solid #bd995a!important;box-shadow:0 5px 22px #76532625!important}
+.float-actions .autosave-status{color:#684722!important}
+.float-actions .btn{flex:1;min-width:0!important}
+@media(min-width:900px){
+ .side{justify-content:center}
+ .main{padding:24px 3vw 120px!important}
+ .preview-editor-body{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:600px){
+ .top{height:58px!important;position:relative!important}
+ .top .brand{font-size:20px}
+ .side{position:static!important;overflow-x:auto;justify-content:flex-start;padding:7px 12px!important}
+ .main{padding:12px 12px 118px!important}
+ .preview-editor{width:100%!important}
+ .preview-editor .live-edit-section{padding:13px!important}
+ .float-actions{bottom:8px!important}
+}
+</style>
+</head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
 <div class="layout"><aside class="side" aria-label="Studio sections"><h3>Game Builder</h3><button class="navitem active" data-tab="editor" aria-label="Main Editor" title="Main Editor"><span aria-hidden="true">✎</span></button><button class="navitem" data-tab="play" aria-label="Live Preview" title="Live Preview"><span aria-hidden="true">▶</span></button><button class="navitem" data-tab="builder" aria-label="Advanced Story Builder" title="Advanced Story Builder"><span aria-hidden="true">✦</span></button><button class="navitem" data-tab="details" aria-label="Game Details" title="Game Details"><span aria-hidden="true">⚙</span></button></aside>
