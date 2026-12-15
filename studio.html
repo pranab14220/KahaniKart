@@ -413,8 +413,8 @@ function showPreview(refreshEditor=true){
  let start=0;for(let p=0;p<currentDialoguePage;p++){let cut=lines.findIndex((x,i)=>i>=start&&x.next);if(cut<0){currentDialoguePage=p;break}start=cut+1}
  let end=lines.findIndex((x,i)=>i>=start&&x.next);if(end<0)end=lines.length-1;
  const visibleLines=lines.slice(start,end+1),lastLine=visibleLines[visibleLines.length-1]||lines[0];
- $('speaker').textContent=lastLine?.type==='Character'?(lastLine.name||'Character'):'Narrator';
- $('lineText').innerHTML=visibleLines.map(line=>'<div class="preview-dialogue-line">'+(line.type==='Character'?'<strong>'+esc(line.name||'Character')+':</strong> ':'')+esc(line.text||'')+'</div>').join('');
+ const speakerTag=$('speaker');const characterName=lastLine?.type==='Character'?(lastLine.name||'Character'):'';speakerTag.textContent=characterName?'['+characterName+']':'';speakerTag.hidden=!characterName;
+ $('lineText').innerHTML=visibleLines.map(line=>'<div class="preview-dialogue-line">'+esc(line.text||'')+'</div>').join('');
  const oldChar=$('preview').querySelector('.char');if(oldChar)oldChar.remove();
  const lastImage=[...visibleLines].reverse().find(x=>x.image)?.image||b.char;
  if(lastImage)addMedia(lastImage,'char',$('preview'));
@@ -506,5 +506,10 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagNam
 #previewWrap .preview-tools .back-icon-btn{font-size:17px!important}
 #previewWrap .preview-tools .preview-icon-btn[aria-pressed="false"]{opacity:.55;filter:grayscale(.7)}
 @media(max-width:760px){#previewWrap .preview-tools{inset:8px 8px auto 8px!important;justify-content:space-between!important;gap:0!important;padding:0!important}#previewWrap .preview-tools-left,#previewWrap .preview-tools-right{gap:6px}#previewWrap .preview-icon-btn{width:30px!important;height:30px!important;min-width:30px!important;font-size:14px!important}#previewWrap .preview-tools-right .preview-tool-menu{right:36px}#previewWrap .preview-tools-left .preview-tool-menu{left:36px}}
+</style>
+<style id="kahani-preview-speaker-tag">
+#previewWrap .dialogue{position:absolute}
+#previewWrap .speaker{position:absolute;left:12px;top:-29px;margin:0;padding:5px 11px;background:rgba(75,46,24,.96);border:1px solid #c49b5c;border-radius:7px;color:#f6e9c3;font-size:12px;line-height:1.2;font-weight:800;box-shadow:0 2px 8px #0007}
+#previewWrap .speaker[hidden]{display:none!important}
 </style>
 </body></html>
