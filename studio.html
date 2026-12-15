@@ -486,6 +486,7 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagNam
 #previewWrap .back-icon-btn{font-size:21px!important}
 #previewWrap .preview-tools .preview-icon-btn[aria-pressed="false"]{opacity:.55;filter:grayscale(.7)}
  #previewWrap .back-icon-btn{position:absolute!important;right:10px!important;bottom:calc(var(--dialogue-h,120px) + 28px)!important;z-index:7}
+ #previewWrap.hidden-ui .back-icon-btn{opacity:0;pointer-events:none}
 @media(max-width:760px){#previewWrap .preview-icon-btn{width:38px;height:38px;min-width:38px;font-size:17px!important}#previewWrap .preview-tool-menu{gap:4px;padding:3px}}
 </style>
 <style id="kahani-preview-round-toolbar">
