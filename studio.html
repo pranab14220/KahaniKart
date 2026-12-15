@@ -249,6 +249,10 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
  .preview-editor .editor-choice{grid-template-columns:minmax(0,1fr) 112px 36px;gap:5px}
  .preview-editor .editor-choice button{width:36px!important;min-width:36px!important;height:36px}
 }
+</style><style id="kahani-compact-validation">
+.live-validation{display:inline-flex;align-items:center;gap:5px;width:auto;max-width:100%;box-sizing:border-box;border:1px solid #8baf78;background:#e7f0d9;color:#385b2c;border-radius:999px;padding:5px 10px;font-size:11px;line-height:1.35;font-weight:700;margin:0 0 9px;overflow-wrap:anywhere}
+.live-validation.has-warning{border-color:#c18b43;background:#fff1c9;color:#69421e}
+.live-validation:empty{display:none}
 </style></head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
@@ -378,7 +382,7 @@ function renderPreviewEditor(){
  body.querySelectorAll('[data-scene-jump]').forEach(el=>el.onclick=()=>{current=Number(el.dataset.sceneJump);currentDialoguePage=0;showPreview();renderPreviewEditor();scheduleAutoSave()});
  $('liveUndo').onclick=undoStudio;$('liveRedo').onclick=redoStudio;
  $('liveTestHere').onclick=()=>{openScenePreview(current);toast('Test current scene se shuru')};
- const warnings=[];if(!b.bg)warnings.push('Background image URL missing hai.');if(lines.some(x=>!String(x.text||'').trim()))warnings.push('Kuch dialogue entries khaali hain.');(b.choices||[]).forEach((x,i)=>{if(!String(x.text||'').trim())warnings.push('Choice '+(i+1)+' ka text khaali hai.');if(Number(x.target)>=blocks.length)warnings.push('Choice '+(i+1)+' ka Scene destination missing hai.')});$('liveValidation').textContent=warnings.length?'⚠ Check: '+warnings.join(' '):'✓ Is Scene mein koi obvious missing content nahi mila.';
+ const warnings=[];if(!b.bg)warnings.push('Background image URL missing hai.');if(lines.some(x=>!String(x.text||'').trim()))warnings.push('Kuch dialogue entries khaali hain.');(b.choices||[]).forEach((x,i)=>{if(!String(x.text||'').trim())warnings.push('Choice '+(i+1)+' ka text khaali hai.');if(Number(x.target)>=blocks.length)warnings.push('Choice '+(i+1)+' ka Scene destination missing hai.')});$('liveValidation').className='live-validation '+(warnings.length?'has-warning':'is-ok');$('liveValidation').textContent=warnings.length?'⚠ '+warnings.join(' '):'✓ Scene check: OK';
 
 
  body.querySelectorAll('[data-line-up],[data-line-down]').forEach(el=>el.onclick=()=>{let j=Number(el.dataset.lineUp??el.dataset.lineDown),to=el.dataset.lineUp!==undefined?j-1:j+1;if(to<0||to>=lines.length)return;[lines[j],lines[to]]=[lines[to],lines[j]];renderPreviewEditor();showPreview(false);scheduleAutoSave()});
