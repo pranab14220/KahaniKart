@@ -261,7 +261,16 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
 <section class="tab" id="tab-builder" hidden><div class="heading"><div><h1>Story Sequence</h1><div class="muted">Har line, uska artwork aur uske choices ek hi block mein banayein.</div></div><button class="btn gold" id="addBlockTop">＋ Add Line</button></div><div id="blocks"></div><button class="add" id="addBlock">＋ Add Next Story / Dialogue Block</button><p class="hint">Har block ek story moment hai. Choice ke saath agla block select karke branching story bana sakte hain.</p></section>
 <section class="tab" id="tab-details" hidden><div class="heading"><div><h1>Game Details</h1><div class="muted">Apne game ki basic information set karein.</div></div></div><div class="panel"><div class="field"><label>Game Name</label><input id="gameName" value="Mera Pehla Game" placeholder="Game name"></div><div class="field"><label>Short Description</label><textarea id="gameDesc" placeholder="Game description">Ek interactive kahani jahan har choice ka asar hoga.</textarea></div><div class="grid2"><div class="field"><label>Genre</label><select id="genre"><option>Drama</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Horror</option><option>Fantasy</option><option>Adventure</option><option>Comedy</option></select></div><div class="field"><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><div class="grid2"><div class="field"><label>Background Music</label><label class="upload">Upload music<input id="musicUpload" type="file" accept="audio/*"></label></div><div class="field"><label>Sound Effects</label><label class="upload">Upload SFX<input id="sfxUpload" type="file" accept="audio/*"></label></div></div></div></section>
 <section class="tab" id="tab-editor"><div class="heading"><div><h1>Story Editor</h1><div class="muted">Yahin apni kahani, scenes, dialogue aur choices banayein. Preview alag screen par hai.</div></div><button class="btn" id="editorPreviewBtn">▶ Preview Game</button></div><details class="preview-editor" id="previewEditor" open><summary>Story Editor</summary><div class="preview-editor-body" id="previewEditorBody"></div></details></section>
-<section class="tab" id="tab-play" hidden><div class="heading"><div><h1>Live Game Preview</h1><div class="muted">Yahan apni kahani ko player ki tarah test karein.</div></div><div class="preview-head-actions"><button class="btn" id="fullBtn">⛶ Full Screen</button></div></div><div class="preview-wrap" id="previewWrap"><div class="preview" id="preview"><div class="dialogue"><div class="speaker" id="speaker">Narrator</div><div class="line" id="lineText"></div><button class="choice dialogue-next" id="dialogueNext" type="button" hidden>Next →</button><div class="choices" id="choicePreview"></div></div><div class="preview-tools"><div class="preview-tools-left"><div class="preview-tool-group" id="saveToolGroup"><button class="btn preview-icon-btn" id="saveMenuToggle" type="button" aria-label="Save and load" title="Save and load">❤️</button><div class="preview-tool-menu" id="saveToolMenu"><button class="btn preview-icon-btn" id="saveGame" type="button" aria-label="Save game" title="Save">💾</button><button class="btn preview-icon-btn" id="loadGame" type="button" aria-label="Load game" title="Load">📂</button></div></div></div><div class="preview-tools-right"><div class="preview-tool-group" id="shareToolGroup"><button class="btn preview-icon-btn share-main-icon" id="shareMenuToggle" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button><div class="preview-tool-menu share-tool-menu" id="shareToolMenu"><button class="btn preview-icon-btn" id="copyShareLink" type="button" aria-label="Copy link" title="Copy link">🔗</button><button class="btn preview-icon-btn" id="nativeShare" type="button" aria-label="Share with apps" title="Share with apps">📤</button></div></div><div class="preview-tool-group" id="audioToolGroup"><button class="btn preview-icon-btn" id="audioMenuToggle" type="button" aria-label="Audio controls" title="Audio controls">🎵</button><div class="preview-tool-menu" id="audioToolMenu"><button class="btn preview-icon-btn" id="musicToggle" type="button" aria-label="Toggle music" title="Music">♫</button><button class="btn preview-icon-btn" id="sfxToggle" type="button" aria-label="Toggle sound effects" title="Sound effects">🔊</button></div></div></div></div><button class="btn preview-icon-btn back-icon-btn" id="prevLine" type="button" aria-label="Back" title="Back">❮</button></div></div></section>
+<section class="tab" id="tab-play" hidden><div class="heading"><div><h1>Live Game Preview</h1><div class="muted">Yahan apni kahani ko player ki tarah test karein.</div></div><div class="preview-head-actions"><button class="btn" id="fullBtn">⛶ Full Screen</button></div></div><div class="preview-wrap" id="previewWrap"><div class="preview" id="preview"><div class="dialogue"><div class="speaker" id="speaker">Narrator</div><div class="line" id="lineText"></div><button class="choice dialogue-next" id="dialogueNext" type="button" hidden>Next →</button><div class="choices" id="choicePreview"></div></div><div class="preview-tools"><div class="preview-tools-left"><button class="btn preview-icon-btn" id="layoutModeToggle" type="button" aria-label="Layout editor" title="Edit game layout">✥</button><div class="preview-tool-group" id="saveToolGroup"><button class="btn preview-icon-btn" id="saveMenuToggle" type="button" aria-label="Save and load" title="Save and load">❤️</button><div class="preview-tool-menu" id="saveToolMenu"><button class="btn preview-icon-btn" id="saveGame" type="button" aria-label="Save game" title="Save">💾</button><button class="btn preview-icon-btn" id="loadGame" type="button" aria-label="Load game" title="Load">📂</button></div></div></div><div class="preview-tools-right"><div class="preview-tool-group" id="shareToolGroup"><button class="btn preview-icon-btn share-main-icon" id="shareMenuToggle" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button><div class="preview-tool-menu share-tool-menu" id="shareToolMenu"><button class="btn preview-icon-btn" id="copyShareLink" type="button" aria-label="Copy link" title="Copy link">🔗</button><button class="btn preview-icon-btn" id="nativeShare" type="button" aria-label="Share with apps" title="Share with apps">📤</button></div></div><div class="preview-tool-group" id="audioToolGroup"><button class="btn preview-icon-btn" id="audioMenuToggle" type="button" aria-label="Audio controls" title="Audio controls">🎵</button><div class="preview-tool-menu" id="audioToolMenu"><button class="btn preview-icon-btn" id="musicToggle" type="button" aria-label="Toggle music" title="Music">♫</button><button class="btn preview-icon-btn" id="sfxToggle" type="button" aria-label="Toggle sound effects" title="Sound effects">🔊</button></div></div></div></div><div id="layoutEditPanel" aria-label="Visual layout editor">
+ <div class="layout-panel-head"><strong>✥ Visual Layout</strong><button type="button" id="layoutClose">×</button></div>
+ <label>Element <select id="layoutTarget"><option value="bgimg">Background</option><option value="char">Character</option><option value="dialogue">Dialogue Box</option><option value="choices">Choices</option></select></label>
+ <div class="layout-range"><span>Position X</span><input id="layoutX" type="range" min="0" max="100" value="4"><output id="layoutXVal">4%</output></div>
+ <div class="layout-range"><span>Position Y</span><input id="layoutY" type="range" min="0" max="100" value="70"><output id="layoutYVal">70%</output></div>
+ <div class="layout-range"><span>Width</span><input id="layoutW" type="range" min="5" max="150" value="92"><output id="layoutWVal">92%</output></div>
+ <div class="layout-range"><span>Height</span><input id="layoutH" type="range" min="5" max="150" value="26"><output id="layoutHVal">26%</output></div>
+ <div class="layout-panel-actions"><button type="button" id="layoutReset">Reset element</button><button type="button" id="layoutDone">Done</button></div>
+ <small>Canvas par element ko drag karein. Bottom-right handle se resize karein.</small>
+</div><button class="btn preview-icon-btn back-icon-btn" id="prevLine" type="button" aria-label="Back" title="Back">❮</button></div></div></section>
 </main></div><div class="float-actions"><span class="autosave-status" id="autosaveStatus">Auto Save ON</span><button class="btn" id="saveBtn">▣ Save Draft</button><button class="btn gold" id="previewBtn">▶ Live Preview</button></div><div class="toast" id="toast"></div><audio id="music" loop></audio><audio id="sfx"></audio>
 <script>
 const $=id=>document.getElementById(id);let musicUrl='',sfxUrl='',musicOn=true,sfxOn=true,current=0,hidden=false,currentDialoguePage=0,previewHistory=[];
@@ -457,7 +466,69 @@ function readAudio(input,key,audio){let f=input.files[0];if(!f)return;fileToData
 $('musicUpload').onchange=()=>readAudio($('musicUpload'),'musicUrl','music');$('sfxUpload').onchange=()=>readAudio($('sfxUpload'),'sfxUrl','sfx');
 $('saveBtn').onclick=()=>save();$('saveGame').onclick=()=>{save('kahaniKartPlayerSave');$('saveToolGroup').classList.remove('menu-open')};document.querySelectorAll('#tab-details input,#tab-details textarea,#tab-details select').forEach(el=>{el.addEventListener('input',scheduleAutoSave);el.addEventListener('change',scheduleAutoSave)});$('loadGame').onclick=()=>{load('kahaniKartPlayerSave');$('saveToolGroup').classList.remove('menu-open')};
 if(localStorage.getItem('kahaniKartStudioDraft')){load('kahaniKartStudioDraft')}else{renderBlocks();showPreview()}recordStudioHistory();document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-editor');document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x.dataset.tab==='editor'));$('previewEditor').open=true;renderPreviewEditor();
-document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName?.toLowerCase(),editing=['input','textarea','select'].includes(tag);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redoStudio();else undoStudio()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redoStudio()}else if(!editing&&e.key.toLowerCase()==='e'){e.preventDefault();document.querySelector('[data-tab="editor"]').click()}});</script>
+document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagName?.toLowerCase(),editing=['input','textarea','select'].includes(tag);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redoStudio();else undoStudio()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redoStudio()}else if(!editing&&e.key.toLowerCase()==='e'){e.preventDefault();document.querySelector('[data-tab="editor"]').click()}});
+/* Visual Game Layout Editor: per-scene positions, touch drag and resize */
+let layoutEditMode=false,layoutPointer=null;
+const layoutDefaults={
+ bgimg:{x:0,y:0,w:100,h:100},char:{x:20,y:15,w:60,h:85},
+ dialogue:{x:4,y:70,w:92,h:26},choices:{x:0,y:0,w:100,h:100}
+};
+function activeLayout(){const b=blocks[current]||blocks[0];if(!b.layout)b.layout={};return b.layout}
+function layoutValue(key){const d=layoutDefaults[key],v=activeLayout()[key]||{};return {x:Number.isFinite(v.x)?v.x:d.x,y:Number.isFinite(v.y)?v.y:d.y,w:Number.isFinite(v.w)?v.w:d.w,h:Number.isFinite(v.h)?v.h:d.h}}
+function layoutElement(key){return key==='bgimg'?$('preview').querySelector('.bgimg'):key==='char'?$('preview').querySelector('.char'):key==='dialogue'?$('preview').querySelector('.dialogue'):$('choicePreview')}
+function applyElementLayout(key){
+ const el=layoutElement(key);if(!el)return;const v=layoutValue(key);
+ el.dataset.layoutTarget=key;
+ if(key==='bgimg'){el.style.objectPosition=v.x+'% '+v.y+'%';el.style.transform='scale('+Math.max(.5,v.w/100)+')';}
+ else if(key==='char'){Object.assign(el.style,{left:v.x+'%',top:v.y+'%',width:v.w+'%',height:v.h+'%',bottom:'auto',maxWidth:'none',transform:'none',objectPosition:'bottom'});}
+ else if(key==='dialogue'){Object.assign(el.style,{left:v.x+'%',top:v.y+'%',width:v.w+'%',right:'auto',bottom:'auto',height:v.h+'%',maxHeight:'none'});}
+ else {Object.assign(el.style,{position:'relative',left:v.x+'%',top:v.y+'%',width:v.w+'%',transform:'scaleY('+Math.max(.2,v.h/100)+')',transformOrigin:'top left'});}
+ el.classList.toggle('layout-selected',layoutEditMode&&key===$('layoutTarget')?.value);
+}
+function applyAllLayouts(){['bgimg','char','dialogue','choices'].forEach(applyElementLayout)}
+function syncLayoutControls(){
+ const key=$('layoutTarget').value,v=layoutValue(key);
+ ['X','Y','W','H'].forEach(k=>{$('layout'+k).value=v[k.toLowerCase()];$('layout'+k+'Val').textContent=Math.round(v[k.toLowerCase()])+'%'});
+ applyAllLayouts();
+}
+function setLayoutValue(key,field,value){const l=activeLayout();if(!l[key])l[key]={...layoutDefaults[key]};l[key][field]=Math.max(0,Math.min(150,Number(value)||0));applyElementLayout(key);syncLayoutControls();scheduleAutoSave()}
+function setLayoutMode(on){
+ layoutEditMode=!!on;$('preview').classList.toggle('layout-editing',layoutEditMode);
+ $('layoutEditPanel').classList.toggle('open',layoutEditMode);
+ $('layoutModeToggle').classList.toggle('layout-active',layoutEditMode);
+ $('layoutModeToggle').setAttribute('aria-pressed',String(layoutEditMode));
+ $('layoutTarget').value='dialogue';syncLayoutControls();
+ if(layoutEditMode){hidden=false;$('previewWrap').classList.remove('hidden-ui');toast('Layout Edit ON — element select karke drag karein')}
+ else {$('preview').querySelectorAll('.layout-selected').forEach(e=>e.classList.remove('layout-selected'));toast('Layout saved')}
+}
+$('layoutModeToggle').onclick=()=>setLayoutMode(!layoutEditMode);
+$('layoutClose').onclick=()=>setLayoutMode(false);$('layoutDone').onclick=()=>setLayoutMode(false);
+$('layoutTarget').onchange=syncLayoutControls;
+['X','Y','W','H'].forEach(k=>$('layout'+k).oninput=e=>setLayoutValue($('layoutTarget').value,k.toLowerCase(),e.target.value));
+$('layoutReset').onclick=()=>{const key=$('layoutTarget').value;delete activeLayout()[key];applyElementLayout(key);syncLayoutControls();scheduleAutoSave();toast('Element default position par aa gaya')};
+$('preview').addEventListener('pointerdown',e=>{
+ if(!layoutEditMode)return;
+ const key=$('layoutTarget').value,el=layoutElement(key);if(!el||!el.contains(e.target)&&e.target!==el)return;
+ if(e.target.closest('button'))return;
+ e.preventDefault();e.stopPropagation();
+ const rect=$('preview').getBoundingClientRect(),v=layoutValue(key);
+ const localX=(e.clientX-rect.left)/rect.width*100,localY=(e.clientY-rect.top)/rect.height*100;
+ const er=el.getBoundingClientRect(),resize=e.clientX>er.right-25&&e.clientY>er.bottom-25;
+ layoutPointer={key,startX:e.clientX,startY:e.clientY,rect,initial:v,resize};
+ el.setPointerCapture?.(e.pointerId);
+});
+$('preview').addEventListener('pointermove',e=>{
+ if(!layoutEditMode||!layoutPointer)return;
+ const p=layoutPointer,dx=(e.clientX-p.startX)/p.rect.width*100,dy=(e.clientY-p.startY)/p.rect.height*100;
+ const v={...p.initial};
+ if(p.resize){v.w=Math.max(5,Math.min(150,p.initial.w+dx));v.h=Math.max(5,Math.min(150,p.initial.h+dy))}
+ else if(p.key==='bgimg'){v.x=Math.max(0,Math.min(100,p.initial.x+dx));v.y=Math.max(0,Math.min(100,p.initial.y+dy))}
+ else {v.x=Math.max(0,Math.min(100,p.initial.x+dx));v.y=Math.max(0,Math.min(100,p.initial.y+dy))}
+ const l=activeLayout();l[p.key]=v;applyElementLayout(p.key);syncLayoutControls();
+});
+function endLayoutPointer(){if(layoutPointer){layoutPointer=null;scheduleAutoSave()}}
+$('preview').addEventListener('pointerup',endLayoutPointer);$('preview').addEventListener('pointercancel',endLayoutPointer);
+</script>
 <style id="kahani-full-game-preview">
 /* The preview is one continuous game canvas; utility controls float over the game. */
 #tab-play .heading{margin-bottom:10px}
@@ -512,3 +583,23 @@ document.addEventListener('keydown',e=>{const tag=document.activeElement?.tagNam
 #previewWrap .speaker[hidden]{display:none!important}
 </style>
 </body></html>
+<style id="kahani-visual-layout-editor">
+#previewWrap .layout-active{background:#ffe18a!important;outline:2px solid #8b571d}
+#layoutEditPanel{display:none;position:absolute;z-index:12;top:52px;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 18px));padding:11px;background:rgba(48,31,17,.96);border:1px solid #d8ae58;border-radius:12px;color:#fff1cf;box-shadow:0 8px 24px #0008;backdrop-filter:blur(8px);font:12px system-ui}
+#layoutEditPanel.open{display:grid;gap:8px}
+#layoutEditPanel .layout-panel-head,#layoutEditPanel .layout-panel-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#layoutEditPanel button{border:1px solid #d2a653;border-radius:7px;background:#f0d28d;color:#4b2e18;padding:6px 9px;font-weight:800}
+#layoutEditPanel label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px}
+#layoutEditPanel select{min-width:0;background:#fff2d1;color:#4b2e18;border:1px solid #c69b4b;border-radius:6px;padding:6px}
+#layoutEditPanel .layout-range{display:grid;grid-template-columns:66px 1fr 38px;align-items:center;gap:6px}
+#layoutEditPanel input{width:100%;accent-color:#e8bd63}
+#layoutEditPanel output{text-align:right;font-variant-numeric:tabular-nums}
+#layoutEditPanel small{font-size:10px;color:#e6d1a7;line-height:1.4}
+#preview.layout-editing .bgimg{pointer-events:auto;touch-action:none;cursor:move}
+#preview.layout-editing .char,#preview.layout-editing .dialogue,#preview.layout-editing #choicePreview{pointer-events:auto;touch-action:none;cursor:move}
+#preview.layout-editing [data-layout-target].layout-selected{outline:2px dashed #ffcf4a!important;outline-offset:2px;box-shadow:0 0 0 3px #4b2e18aa}
+#preview.layout-editing [data-layout-target].layout-selected:after{content:"↘";position:absolute;right:0;bottom:0;width:25px;height:25px;display:grid;place-items:center;background:#ffdc75;color:#4b2e18;border:1px solid #754719;border-radius:6px;font-weight:900;z-index:20}
+#preview.layout-editing .dialogue{overflow:visible}
+#preview.layout-editing .choices{touch-action:none}
+@media(max-width:520px){#layoutEditPanel{top:44px;padding:9px;gap:6px}#layoutEditPanel .layout-range{grid-template-columns:58px 1fr 34px;font-size:11px}}
+</style>
