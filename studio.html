@@ -256,7 +256,7 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
 </style></head>
 <body>
 <header class="top"><div class="brand">Kahani<span>Kart</span> <small style="font:600 10px Arial;color:#aa9ab3;letter-spacing:1px">STORY STUDIO</small></div><div class="top-actions"><a href="index.html" class="btn" style="color:#e5d8e9;text-decoration:none">← Website</a></div></header>
-<div class="layout"><aside class="side" aria-label="Studio sections"><h3>Game Builder</h3><button class="navitem active" data-tab="editor" aria-label="Main Editor" title="Main Editor"><span aria-hidden="true">✎</span></button><button class="navitem" data-tab="play" aria-label="Live Preview" title="Live Preview"><span aria-hidden="true">▶</span></button><button class="navitem" data-tab="builder" aria-label="Advanced Story Builder" title="Advanced Story Builder"><span aria-hidden="true">✦</span></button><button class="navitem" data-tab="details" aria-label="Game Details" title="Game Details"><span aria-hidden="true">⚙</span></button><button class="navitem" data-tab="design" aria-label="Game UI Designer" title="Game UI Designer"><span aria-hidden="true">🎨</span></button></aside>
+<div class="layout"><aside class="side" aria-label="Studio sections"><h3>Game Builder</h3><button class="navitem active" data-tab="editor" aria-label="Main Editor" title="Main Editor"><span aria-hidden="true">✎</span></button><button class="navitem" data-tab="play" aria-label="Live Preview" title="Live Preview"><span aria-hidden="true">▶</span></button><button class="navitem" data-tab="flow" aria-label="Story Flow" title="Story Flow"><span aria-hidden="true">🔗</span></button><button class="navitem" data-tab="details" aria-label="Game Details" title="Game Details"><span aria-hidden="true">⚙</span></button><button class="navitem" data-tab="design" aria-label="Game UI Designer" title="Game UI Designer"><span aria-hidden="true">🎨</span></button></aside>
 <main class="main">
 <section class="tab" id="tab-design" hidden>
  <div class="heading"><div><h1>Game UI Designer</h1><div class="muted">Poore game ke dialogue, buttons aur floating controls ka look customize karein.</div></div></div>
@@ -269,6 +269,11 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
   <div class="ui-design-card"><h3>Save / Load Buttons</h3><label>Display<select data-ui="save.display"><option value="emoji">Only emoji</option><option value="text">Only text</option><option value="both">Text + Emoji</option></select></label><label>Save text<input data-ui="save.label" value="Save"></label><label>Load text<input data-ui="load.label" value="Load"></label><label>Background mode<select data-ui="save.mode"><option value="color">Color</option><option value="transparent">Transparent</option><option value="image">Image URL</option></select></label><label>Background color<input type="color" data-ui="save.bg" value="#f0dda8"></label><label>Background image URL<input type="url" data-ui="save.image" placeholder="https://.../save-load-bg.png"></label><label>Border <select data-ui="save.borderOn"><option value="on">On</option><option value="off">Off</option></select></label><label>Border color<input type="color" data-ui="save.border" value="#d4ad62"></label><label>Text/icon color<input type="color" data-ui="save.text" value="#4b2e18"></label></div>
   <div class="ui-design-card"><h3>Share / Music / SFX Buttons</h3><label>Display<select data-ui="tools.display"><option value="emoji">Only emoji</option><option value="text">Only text</option><option value="both">Text + Emoji</option></select></label><label>Share text<input data-ui="share.label" value="Share"></label><label>Music text<input data-ui="music.label" value="Music"></label><label>SFX text<input data-ui="sfx.label" value="Sound"></label><label>Background mode<select data-ui="tools.mode"><option value="color">Color</option><option value="transparent">Transparent</option><option value="image">Image URL</option></select></label><label>Background color<input type="color" data-ui="tools.bg" value="#f0dda8"></label><label>Background image URL<input type="url" data-ui="tools.image" placeholder="https://.../tools-bg.png"></label><label>Border <select data-ui="tools.borderOn"><option value="on">On</option><option value="off">Off</option></select></label><label>Border color<input type="color" data-ui="tools.border" value="#d4ad62"></label><label>Text/icon color<input type="color" data-ui="tools.text" value="#4b2e18"></label></div>
  </div><div class="ui-design-actions"><button class="btn" id="uiDesignReset" type="button">Reset Design</button><button class="btn gold" id="uiDesignPreview" type="button">Open Live Preview</button></div>
+</section><section class="tab" id="tab-flow" hidden>
+<div class="heading"><div><h1>Story Flow</h1><div class="muted">Scenes ko cards ki tarah dekhein aur choices ko blue wires se connect karein.</div></div><div class="flow-actions"><button class="btn gold" id="flowAddScene">＋ Add Scene</button><button class="btn" id="flowArrange">Auto Arrange</button><button class="btn" id="flowFit">Fit All</button></div></div>
+<div class="flow-help">Blue wire banane ke liye kisi Choice ke ● port par tap karein, phir destination Scene card par tap karein. Card ko drag karke jagah badlein. Card par Edit dabakar scene khol sakte hain.</div>
+<div id="storyFlowViewport"><div id="storyFlowCanvas"><svg id="storyFlowWires"></svg><div id="storyFlowNodes"></div></div></div>
+<div class="flow-footer"><span id="flowStatus">Har choice ka alag connection hota hai.</span><button class="btn" id="flowCancelWire" type="button">Cancel connection</button></div>
 </section><section class="tab" id="tab-builder" hidden><div class="heading"><div><h1>Story Sequence</h1><div class="muted">Har line, uska artwork aur uske choices ek hi block mein banayein.</div></div><button class="btn gold" id="addBlockTop">＋ Add Line</button></div><div id="blocks"></div><button class="add" id="addBlock">＋ Add Next Story / Dialogue Block</button><p class="hint">Har block ek story moment hai. Choice ke saath agla block select karke branching story bana sakte hain.</p></section>
 <section class="tab" id="tab-details" hidden><div class="heading"><div><h1>Game Details</h1><div class="muted">Apne game ki basic information set karein.</div></div></div><div class="panel"><div class="field"><label>Game Name</label><input id="gameName" value="Mera Pehla Game" placeholder="Game name"></div><div class="field"><label>Short Description</label><textarea id="gameDesc" placeholder="Game description">Ek interactive kahani jahan har choice ka asar hoga.</textarea></div><div class="grid2"><div class="field"><label>Genre</label><select id="genre"><option>Drama</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Horror</option><option>Fantasy</option><option>Adventure</option><option>Comedy</option></select></div><div class="field"><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><div class="grid2"><div class="field"><label>Background Music</label><label class="upload">Upload music<input id="musicUpload" type="file" accept="audio/*"></label></div><div class="field"><label>Sound Effects</label><label class="upload">Upload SFX<input id="sfxUpload" type="file" accept="audio/*"></label></div></div></div></section>
 <section class="tab" id="tab-editor"><div class="heading"><div><h1>Story Editor</h1><div class="muted">Yahin apni kahani, scenes, dialogue aur choices banayein. Preview alag screen par hai.</div></div><button class="btn" id="editorPreviewBtn">▶ Preview Game</button></div><details class="preview-editor" id="previewEditor" open><summary>Story Editor</summary><div class="preview-editor-body" id="previewEditorBody"></div></details></section>
@@ -467,7 +472,7 @@ function redoStudio(){restoreStudioHistory(studioHistoryIndex+1)}
 
 let autoSaveTimer;function flushAutoSave(){clearTimeout(autoSaveTimer);try{const snapshot=JSON.stringify(draft());localStorage.setItem('kahaniKartStudioDraft',snapshot);if($('autosaveStatus'))$('autosaveStatus').textContent='✓ Auto-saved'}catch(e){if($('autosaveStatus'))$('autosaveStatus').textContent='Save failed — browser storage full'}}function scheduleAutoSave(){if($('autosaveStatus'))$('autosaveStatus').textContent='Saving…';clearTimeout(autoSaveTimer);autoSaveTimer=setTimeout(flushAutoSave,250);clearTimeout(historyTimer);historyTimer=setTimeout(recordStudioHistory,500)}window.addEventListener('pagehide',flushAutoSave);window.addEventListener('beforeunload',flushAutoSave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutoSave()});
 function load(key='kahaniKartStudioDraft'){try{let d=JSON.parse(localStorage.getItem(key)||'null');if(!d){toast('Saved draft nahi mila');return}$('gameName').value=d.name||'';$('gameDesc').value=d.desc||'';$('genre').value=d.genre||'Drama';$('language').value=d.language||'Hindi';blocks=d.blocks||blocks;musicUrl=d.musicUrl||'';sfxUrl=d.sfxUrl||'';$('music').src=musicUrl;$('sfx').src=sfxUrl;current=Math.max(0,Math.min(Number(d.current)||0,blocks.length-1));renderBlocks();showPreview();toast('Draft loaded')}catch(e){toast('Load nahi ho paya')}}
-document.querySelectorAll('.navitem').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-'+btn.dataset.tab);if(btn.dataset.tab==='play')showPreview();if(btn.dataset.tab==='editor'){ $('previewEditor').open=true;renderPreviewEditor() }});
+document.querySelectorAll('.navitem').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-'+btn.dataset.tab);if(btn.dataset.tab==='play')showPreview();if(btn.dataset.tab==='flow')renderStoryFlow();if(btn.dataset.tab==='editor'){ $('previewEditor').open=true;renderPreviewEditor() }});
 $('addBlock').onclick=addBlock;$('addBlockTop').onclick=addBlock;
 $('previewBtn').onclick=()=>openScenePreview(current);
 $('fullBtn').onclick=()=>{$('previewWrap').requestFullscreen?.()};
@@ -634,6 +639,45 @@ document.querySelectorAll('[data-ui]').forEach(el=>el.addEventListener('input',(
 $('uiDesignReset').onclick=()=>{gameUISettings=JSON.parse(JSON.stringify(gameUIDefaults));try{localStorage.removeItem('kahaniKartGameUISettings')}catch(e){}loadUIDesignControls();applyGameUIDesign();toast('Default game design restored')};
 $('uiDesignPreview').onclick=()=>document.querySelector('[data-tab="play"]').click();
 loadUIDesignControls();applyGameUIDesign();
+
+/* Visual story flow canvas with draggable scene nodes and per-choice wire ports */
+let flowPending=null,flowDrag=null;
+function flowText(b){const ls=Array.isArray(b.lines)&&b.lines.length?b.lines.map(x=>x.text||'').filter(Boolean):[b.text||''];return ls.join(' ').replace(/\s+/g,' ').trim()}
+function flowSceneTitle(b,i){return (b.sceneName||('Scene '+(i+1)))}
+function flowNodeMarkup(b,i){
+ const preview=flowText(b),choices=(b.choices||[]).map((ch,j)=>'<div class="flow-choice"><span class="flow-choice-text">'+esc(ch.text||('Choice '+(j+1)))+'</span><span class="flow-dest">'+(Number(ch.target)>=0&&Number(ch.target)<blocks.length?'→ '+esc(flowSceneTitle(blocks[ch.target],ch.target)):'End Game')+'</span><button type="button" class="flow-port" data-flow-port="'+i+':'+j+'" title="Connect this choice">●</button></div>').join('');
+ return '<article class="flow-node" data-flow-node="'+i+'" style="left:'+(Number.isFinite(b.flowX)?b.flowX:50+(i%3)*370)+'px;top:'+(Number.isFinite(b.flowY)?b.flowY:50+Math.floor(i/3)*350)+'px"><header class="flow-node-head"><span class="flow-node-number">SCENE '+(i+1)+'</span><button type="button" data-flow-edit="'+i+'">Edit</button></header><div class="flow-media">'+(b.bg?'<img src="'+esc(b.bg)+'" alt="Scene background">':'<div class="flow-no-media">No background image</div>')+'</div><strong class="flow-node-title">'+esc(flowSceneTitle(b,i))+'</strong><p class="flow-lines">'+esc(preview.slice(0,155)||( 'No story lines yet'))+(preview.length>155?'…':'')+'</p><div class="flow-choice-list">'+choices+'</div><button type="button" class="flow-input" data-flow-input="'+i+'">＋ Connect to this Scene</button></article>';
+}
+function renderStoryFlow(){
+ const nodes=$('storyFlowNodes');if(!nodes)return;
+ nodes.innerHTML=blocks.map(flowNodeMarkup).join('');
+ nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
+ nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};$('flowStatus').textContent='Scene '+(scene+1)+' ke Choice '+(choice+1)+' ka wire: destination Scene par tap karein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))});
+ nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{const dest=+btn.dataset.flowInput;if(!flowPending){$('flowStatus').textContent='Pehle kisi Choice ke blue ● port ko tap karein.';return}if(dest===flowPending.scene){$('flowStatus').textContent='Choice ko apne hi Scene se connect nahi kar sakte.';return}blocks[flowPending.scene].choices[flowPending.choice].target=dest;flowPending=null;scheduleAutoSave();renderStoryFlow();$('flowStatus').textContent='Connection saved.'});
+ nodes.querySelectorAll('.flow-node').forEach(node=>{
+  node.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0};node.setPointerCapture(e.pointerId);e.preventDefault()});
+  node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node)return;const x=Math.max(0,flowDrag.left+e.clientX-flowDrag.x),y=Math.max(0,flowDrag.top+e.clientY-flowDrag.y);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
+  const end=()=>{if(flowDrag?.node===node){flowDrag=null;scheduleAutoSave()}};
+  node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
+ });
+ drawFlowWires();
+}
+function drawFlowWires(){
+ const svg=$('storyFlowWires'),canvas=$('storyFlowCanvas');if(!svg||!canvas)return;
+ const width=Math.max(canvas.scrollWidth,900),height=Math.max(canvas.scrollHeight,650);
+ svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.innerHTML='';
+ blocks.forEach((b,i)=>(b.choices||[]).forEach((ch,j)=>{
+  const from=document.querySelector('[data-flow-port="'+i+':'+j+'"]'),to=Number(ch.target)>=0?document.querySelector('[data-flow-input="'+Number(ch.target)+'"]'):null;
+  if(!from||!to)return;const a=from.getBoundingClientRect(),z=to.getBoundingClientRect(),r=canvas.getBoundingClientRect();
+  const x1=a.left-r.left+a.width/2,y1=a.top-r.top+a.height/2,x2=z.left-r.left+z.width/2,y2=z.top-r.top+z.height/2,curve=Math.max(70,Math.abs(x2-x1)*.45);
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M '+x1+' '+y1+' C '+(x1+curve)+' '+y1+' '+(x2-curve)+' '+y2+' '+x2+' '+y2);path.setAttribute('class','flow-wire');svg.append(path);
+ }));
+}
+$('flowAddScene').onclick=()=>{$('addBlock').click();document.querySelector('[data-tab="flow"]').click();renderStoryFlow()};
+$('flowArrange').onclick=()=>{blocks.forEach((b,i)=>{b.flowX=45+(i%3)*370;b.flowY=40+Math.floor(i/3)*350});renderStoryFlow();scheduleAutoSave()};
+$('flowFit').onclick=()=>{const v=$('storyFlowViewport');v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='All Scene cards canvas par arrange hain.'};
+$('flowCancelWire').onclick=()=>{flowPending=null;$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'))};
+window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()});
 </script>
 <style id="kahani-full-game-preview">
 /* The preview is one continuous game canvas; utility controls float over the game. */
@@ -772,4 +816,32 @@ loadUIDesignControls();applyGameUIDesign();
 .ui-design-card input[type=color]{width:100%;height:34px;border:1px solid #c5a36a;border-radius:7px;background:#fff5d8;padding:3px}
 .ui-design-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 #tab-design{color:#4b2e18}
+</style>
+<style id="kahani-story-flow-editor">
+.flow-actions{display:flex;gap:7px;flex-wrap:wrap}
+.flow-help{padding:10px 12px;margin:10px 0;background:#fff0c8;border:1px solid #d5b77a;border-radius:9px;color:#65431f;font-size:12px;line-height:1.5}
+#storyFlowViewport{height:min(70vh,760px);min-height:480px;overflow:auto;position:relative;border:1px solid #c8a86b;border-radius:12px;background-color:#ead6a6;background-image:radial-gradient(#b89a65 1px,transparent 1px);background-size:22px 22px;overscroll-behavior:contain}
+#storyFlowCanvas{position:relative;width:max(100%,1250px);height:max(100%,950px);min-width:1250px;min-height:950px}
+#storyFlowWires{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.flow-wire{fill:none;stroke:#168bff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 2px #24466b88)}
+#storyFlowNodes{position:absolute;inset:0;z-index:2}
+.flow-node{position:absolute;width:310px;min-height:300px;box-sizing:border-box;padding:11px;background:#f8edcf;border:1px solid #b98c4b;border-radius:12px;box-shadow:0 5px 14px #5b3c1c22;touch-action:pan-y;cursor:grab;user-select:none}
+.flow-node:active{cursor:grabbing}
+.flow-node-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flow-node-head button{border:1px solid #a77a3b;background:#805027;color:#fff1d2;border-radius:6px;padding:5px 10px}
+.flow-node-number{font-size:10px;font-weight:900;letter-spacing:1px;color:#8a5a23}
+.flow-media{height:112px;border-radius:8px;overflow:hidden;background:#dfc58e;margin-bottom:8px}
+.flow-media img{width:100%;height:100%;object-fit:cover;display:block}
+.flow-no-media{height:100%;display:grid;place-items:center;color:#927447;font-size:12px}
+.flow-node-title{display:block;color:#4b2e18;font-size:14px;margin:4px 0}
+.flow-lines{font-size:11px;line-height:1.45;color:#73532d;margin:4px 0 9px;min-height:30px}
+.flow-choice-list{display:grid;gap:5px}
+.flow-choice{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;align-items:center;gap:5px;padding:6px 7px;background:#fff5dc;border:1px solid #d6bd8c;border-radius:7px;font-size:11px;color:#4b2e18}
+.flow-choice-text{overflow-wrap:anywhere}
+.flow-dest{font-size:9px;color:#79501f;max-width:90px;text-align:right}
+.flow-port{width:20px;height:20px;border:0;border-radius:50%;background:#168bff;color:white;font-size:13px;padding:0;box-shadow:0 0 0 2px #d5eaff;cursor:pointer}
+.flow-input{display:block;width:100%;margin-top:8px;padding:7px;border:1px dashed #168bff;border-radius:7px;background:#e7f2ff;color:#145a9b;font-size:11px;font-weight:800}
+.flow-input.flow-target-ready{background:#c9e5ff;border:2px solid #168bff}
+.flow-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;color:#72502c;font-size:11px}
+@media(max-width:600px){#storyFlowViewport{height:65vh;min-height:420px}.flow-actions .btn{font-size:11px;padding:7px 9px}.flow-node{width:280px}.flow-footer{align-items:flex-start;flex-direction:column}}
 </style>
