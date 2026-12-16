@@ -657,7 +657,7 @@ function renderStoryFlow(){
  nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
  nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0};e.preventDefault()});
+  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false}});
   node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node)return;const x=Math.max(0,flowDrag.left+e.clientX-flowDrag.x),y=Math.max(0,flowDrag.top+e.clientY-flowDrag.y);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
   const end=()=>{if(flowDrag?.node===node){flowDrag=null;scheduleAutoSave()}};
   node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
