@@ -652,24 +652,56 @@ function renderStoryFlow(){
  const nodes=$('storyFlowNodes');if(!nodes)return;
  nodes.innerHTML=blocks.map(flowNodeMarkup).join('');
  nodes.querySelectorAll('[data-flow-name]').forEach(inp=>inp.oninput=()=>{blocks[+inp.dataset.flowName].sceneName=inp.value;scheduleAutoSave()});
- nodes.querySelectorAll('.flow-node').forEach(node=>node.addEventListener('click',e=>{if(e.target.closest('button,input'))return;const was=node.classList.contains('flow-node-expanded');nodes.querySelectorAll('.flow-node-expanded').forEach(n=>n.classList.remove('flow-node-expanded'));if(!was)node.classList.add('flow-node-expanded');requestAnimationFrame(drawFlowWires)}));
+ nodes.querySelectorAll('.flow-node').forEach(node=>node.addEventListener('click',e=>{if(e.target.closest('button,input')||node.dataset.flowJustDragged==='1'){node.dataset.flowJustDragged='0';return}const was=node.classList.contains('flow-node-expanded');nodes.querySelectorAll('.flow-node-expanded').forEach(n=>n.classList.remove('flow-node-expanded'));if(!was)node.classList.add('flow-node-expanded');requestAnimationFrame(drawFlowWires)}));
  nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
  nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
  nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};try{node.setPointerCapture(e.pointerId)}catch(_){}});
-  node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node||flowDrag.pointerId!==e.pointerId)return;const dx=e.clientX-flowDrag.x,dy=e.clientY-flowDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)flowDrag.moved=true;const x=Math.max(0,flowDrag.left+dx),y=Math.max(0,flowDrag.top+dy);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
-  const end=e=>{if(flowDrag?.node===node&&(!e||flowDrag.pointerId===e.pointerId)){flowDrag=null;scheduleAutoSave()}};
-  node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
+  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;e.preventDefault();e.stopPropagation();const i=+node.dataset.flowNode;flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};try{node.setPointerCapture(e.pointerId)}catch(_){}});
  });
+
  const viewport=$('storyFlowViewport');
+ /* Global pointer handling keeps card dragging reliable even after pointer leaves the tile. */
+ if(!window._kahaniFlowPointerBound){
+  window._kahaniFlowPointerBound=true;
+  window.addEventListener('pointermove',e=>{
+   if(!flowDrag||flowDrag.pointerId!==e.pointerId)return;
+   const dx=e.clientX-flowDrag.x,dy=e.clientY-flowDrag.y;
+   if(Math.abs(dx)+Math.abs(dy)>4)flowDrag.moved=true;
+   const x=Math.max(0,flowDrag.left+dx),y=Math.max(0,flowDrag.top+dy);
+   flowDrag.node.style.left=x+'px';flowDrag.node.style.top=y+'px';
+   blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;
+   drawFlowWires();e.preventDefault();
+  },{passive:false});
+  const finishFlowDrag=e=>{if(!flowDrag||flowDrag.pointerId!==e.pointerId)return;
+   if(flowDrag.moved)flowDrag.node.dataset.flowJustDragged='1';
+   flowDrag=null;scheduleAutoSave();
+  };
+  window.addEventListener('pointerup',finishFlowDrag);
+  window.addEventListener('pointercancel',finishFlowDrag);
+ }
+ /* Drag empty dotted canvas in both directions to pan. */
+ if(!viewport.dataset.panBound){
+  viewport.dataset.panBound='1';let pan=null;
+  viewport.addEventListener('pointerdown',e=>{
+   if(e.target.closest('.flow-node,button'))return;
+   pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+   try{viewport.setPointerCapture(e.pointerId)}catch(_){}
+   e.preventDefault();
+  });
+  viewport.addEventListener('pointermove',e=>{if(!pan||pan.id!==e.pointerId)return;
+   viewport.scrollLeft=pan.left-(e.clientX-pan.x);viewport.scrollTop=pan.top-(e.clientY-pan.y);e.preventDefault();
+  },{passive:false});
+  const endPan=e=>{if(pan&&pan.id===e.pointerId)pan=null};
+  viewport.addEventListener('pointerup',endPan);viewport.addEventListener('pointercancel',endPan);
+ }
  viewport.onpointermove=e=>{if(!flowPending)return;const rect=viewport.getBoundingClientRect(),canvas=$('storyFlowCanvas');let p=viewport.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');$('storyFlowWires').append(p)}const source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source)return;const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;p.setAttribute('d','M '+x1+' '+y1+' C '+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2)};
  viewport.onpointerup=e=>{if(!flowPending)return;const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]');if(target){const dest=+target.dataset.flowInput;if(dest!==flowPending.scene){blocks[flowPending.scene].choices[flowPending.choice].target=dest;scheduleAutoSave();flowPending=null;renderStoryFlow();$('flowStatus').textContent='Connection saved.';return}}flowPending=null;viewport.querySelector('.flow-temp-wire')?.remove();nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));nodes.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.'};
  $('flowHelpToggle').onclick=()=>{const p=$('flowHelpPanel');p.hidden=!p.hidden;$('flowHelpToggle').setAttribute('aria-expanded',String(!p.hidden))};
  const canvas=$('storyFlowCanvas'),flowView=$('storyFlowViewport');if(canvas)canvas.style.minHeight=Math.max(900,Math.ceil(blocks.length/3)*170)+'px';
  requestAnimationFrame(()=>{if(flowView){flowView.scrollLeft=0;flowView.scrollTop=0}drawFlowWires()});
 }
-let flowZoom=1;function applyFlowZoom(){const canvas=$('storyFlowCanvas');if(!canvas)return;canvas.style.zoom=String(flowZoom);$('flowZoomReset').textContent=Math.round(flowZoom*100)+'%';requestAnimationFrame(drawFlowWires)}$('flowZoomIn').onclick=()=>{flowZoom=Math.min(2,Math.round((flowZoom+.1)*100)/100);applyFlowZoom()};$('flowZoomOut').onclick=()=>{flowZoom=Math.max(.4,Math.round((flowZoom-.1)*100)/100);applyFlowZoom()};$('flowZoomReset').onclick=()=>{flowZoom=1;applyFlowZoom()};
+let flowZoom=1;function applyFlowZoom(){const canvas=$('storyFlowCanvas');if(!canvas)return;canvas.style.setProperty('zoom',String(flowZoom));canvas.style.setProperty('transform-origin','0 0');$('flowZoomReset').textContent=Math.round(flowZoom*100)+'%';requestAnimationFrame(()=>{drawFlowWires();const v=$('storyFlowViewport');v.dispatchEvent(new Event('scroll'))})}$('flowZoomIn').onclick=()=>{flowZoom=Math.min(2,Math.round((flowZoom+.1)*100)/100);applyFlowZoom()};$('flowZoomOut').onclick=()=>{flowZoom=Math.max(.4,Math.round((flowZoom-.1)*100)/100);applyFlowZoom()};$('flowZoomReset').onclick=()=>{flowZoom=1;applyFlowZoom()};
 function drawFlowWires(){
  const svg=$('storyFlowWires'),canvas=$('storyFlowCanvas');if(!svg||!canvas)return;
  const width=Math.max(canvas.scrollWidth,900),height=Math.max(canvas.scrollHeight,650);
@@ -1007,4 +1039,14 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 .flow-node-expanded{width:220px!important;min-width:220px!important;height:auto!important}
 .flow-node-expanded .flow-media{height:72px!important;min-height:72px!important}
 }
+</style>
+
+<style id="kahani-flow-pan-drag-final-fix">
+#storyFlowViewport{height:65vh!important;min-height:360px!important;max-height:760px!important;overflow:auto!important;touch-action:none!important;cursor:grab}
+#storyFlowCanvas{position:relative!important;width:max(100%,1100px)!important;min-width:1100px!important;height:max(100%,1400px)!important;min-height:1400px!important;transform-origin:0 0!important}
+#storyFlowNodes{position:absolute!important;inset:0!important;min-width:100%!important;min-height:1400px!important}
+.flow-node{touch-action:none!important;pointer-events:auto!important;cursor:grab!important}
+.flow-node:active{cursor:grabbing!important}
+#storyFlowWires{pointer-events:none!important}
+@media(max-width:760px){#storyFlowViewport{height:65vh!important;min-height:360px!important}#storyFlowCanvas{width:max(100%,1100px)!important;min-width:1100px!important}}
 </style>
