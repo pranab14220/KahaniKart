@@ -657,14 +657,15 @@ function renderStoryFlow(){
  nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
  nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;e.preventDefault();e.stopPropagation();const i=+node.dataset.flowNode;flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};try{node.setPointerCapture(e.pointerId)}catch(_){}});
+  const dragHandle=node.querySelector('.flow-node-head');
+  if(dragHandle)dragHandle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();e.stopPropagation();const i=Number(node.dataset.flowNode);flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};node.classList.add('flow-node-dragging');try{dragHandle.setPointerCapture(e.pointerId)}catch(_){}});
  });
 
  const viewport=$('storyFlowViewport');
  /* Global pointer handling keeps card dragging reliable even after pointer leaves the tile. */
  if(!window._kahaniFlowPointerBound){
   window._kahaniFlowPointerBound=true;
-  window.addEventListener('pointermove',e=>{
+  document.addEventListener('pointermove',e=>{
    if(!flowDrag||flowDrag.pointerId!==e.pointerId)return;
    const dx=e.clientX-flowDrag.x,dy=e.clientY-flowDrag.y;
    if(Math.abs(dx)+Math.abs(dy)>4)flowDrag.moved=true;
@@ -1050,3 +1051,4 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 #storyFlowWires{pointer-events:none!important}
 @media(max-width:760px){#storyFlowViewport{height:65vh!important;min-height:360px!important}#storyFlowCanvas{width:max(100%,1100px)!important;min-width:1100px!important}}
 </style>
+<style id="kahani-flow-card-drag-handle">.flow-node .flow-node-head{cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important}.flow-node.flow-node-dragging{z-index:80!important;opacity:.94!important;box-shadow:0 12px 30px #4b2e1855!important}.flow-node.flow-node-dragging .flow-node-head{cursor:grabbing!important}</style>
