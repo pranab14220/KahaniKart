@@ -429,7 +429,7 @@ function showPreview(refreshEditor=true){
  const pages=[];let page=[];lines.forEach((line,index)=>{page.push(line);if(line.next&&index<lines.length-1){pages.push(page);page=[]}});if(page.length)pages.push(page);if(!pages.length)pages.push(lines);
  currentDialoguePage=Math.max(0,Math.min(currentDialoguePage,pages.length-1));
  const visibleLines=pages[currentDialoguePage]||pages[0],lastLine=visibleLines[visibleLines.length-1]||lines[0];
- const speakerTag=$('speaker');const characterName=lastLine?.type==='Character'?(lastLine.name||'Character'):'';speakerTag.textContent=characterName?'['+characterName+']':'';speakerTag.hidden=!characterName;
+ const speakerTag=$('speaker');const isCharacterDialogue=visibleLines.some(line=>String(line.type||'').toLowerCase()==='character')||String(b.speaker||'').toLowerCase()==='character';const characterName=isCharacterDialogue?(lastLine?.name||visibleLines.slice().reverse().find(line=>line.name)?.name||b.charName||'Character'):'';speakerTag.textContent=characterName?'['+characterName+']':'';speakerTag.hidden=!characterName;speakerTag.style.display=characterName?'inline-flex':'none';
  $('lineText').innerHTML=visibleLines.map(line=>'<div class="preview-dialogue-line">'+esc(line.text||'')+'</div>').join('');
  const oldChar=$('preview').querySelector('.char');if(oldChar)oldChar.remove();
  const lastImage=[...visibleLines].reverse().find(x=>x.image)?.image||b.char;
@@ -671,4 +671,47 @@ setLayoutMode=function(on){originalSetLayoutMode(on);syncButtonControls()};
 #layoutEditPanel .layout-button-settings label{grid-template-columns:90px 1fr}
 #preview.layout-editing #dialogueNext{touch-action:none;cursor:move}
 @media(max-width:520px){.layout-floating-launcher{width:48px!important;height:48px!important;min-width:48px!important;right:14px!important;bottom:82px!important}#layoutEditPanel{right:8px!important;bottom:140px!important;width:min(340px,calc(100% - 16px))}}
+</style>
+<style id="kahani-consistent-preview-scaling">
+/* Keep the same game composition in embedded and fullscreen preview. */
+#previewWrap #preview{container-type:inline-size;position:relative;overflow:hidden}
+#previewWrap .dialogue{
+ box-sizing:border-box!important;
+ left:3%!important;right:auto!important;width:94%!important;
+ bottom:2.5%!important;top:auto!important;
+ max-height:34%!important;height:auto!important;
+ padding:clamp(12px,2.4cqw,22px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ border-radius:clamp(10px,1.8cqw,18px)!important;
+}
+#previewWrap .line{font-size:clamp(14px,2.15cqw,22px)!important;line-height:1.45!important}
+#previewWrap .preview-dialogue-line{margin:0 0 .35em}
+#previewWrap .choices{gap:clamp(6px,1.1cqw,12px)!important;margin-top:clamp(9px,1.5cqw,15px)!important}
+#previewWrap .choice{font-size:clamp(12px,1.8cqw,18px)!important;padding:clamp(8px,1.3cqw,14px) clamp(11px,1.8cqw,18px)!important}
+#previewWrap .speaker{
+ position:absolute!important;display:inline-flex;align-items:center;
+ left:clamp(10px,2cqw,18px)!important;right:auto!important;
+ top:0!important;transform:translateY(-100%)!important;
+ margin:0 0 4px!important;padding:clamp(5px,1cqw,9px) clamp(9px,1.5cqw,14px)!important;
+ z-index:8!important;max-width:80%;width:max-content;
+ background:#4b2e18!important;color:#fff0c9!important;
+ border:1.5px solid #d4ad62!important;border-radius:8px!important;
+ box-shadow:0 3px 10px #0009!important;
+ font-size:clamp(11px,1.55cqw,16px)!important;line-height:1.2!important;
+ font-weight:900!important;opacity:1!important;visibility:visible!important;
+}
+#previewWrap .speaker[hidden]{display:none!important}
+#previewWrap:fullscreen{height:100dvh!important;width:100vw!important}
+#previewWrap:fullscreen #preview{height:100%!important;width:100%!important}
+#previewWrap:fullscreen .dialogue{
+ left:3%!important;right:auto!important;width:94%!important;
+ bottom:2.5%!important;top:auto!important;
+ padding:clamp(12px,2.4cqw,22px)!important;
+ max-height:34%!important;
+}
+#previewWrap:fullscreen .speaker{top:0!important;transform:translateY(-100%)!important}
+@media(max-width:760px){
+ #previewWrap .dialogue{left:3%!important;width:94%!important;right:auto!important;bottom:2.5%!important;max-height:34%!important;padding:clamp(11px,2.4cqw,18px)!important}
+ #previewWrap .speaker{top:0!important;transform:translateY(-100%)!important}
+}
 </style>
