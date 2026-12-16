@@ -270,10 +270,10 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
   <div class="ui-design-card"><h3>Share / Music / SFX Buttons</h3><label>Display<select data-ui="tools.display"><option value="emoji">Only emoji</option><option value="text">Only text</option><option value="both">Text + Emoji</option></select></label><label>Share text<input data-ui="share.label" value="Share"></label><label>Music text<input data-ui="music.label" value="Music"></label><label>SFX text<input data-ui="sfx.label" value="Sound"></label><label>Background mode<select data-ui="tools.mode"><option value="color">Color</option><option value="transparent">Transparent</option><option value="image">Image URL</option></select></label><label>Background color<input type="color" data-ui="tools.bg" value="#f0dda8"></label><label>Background image URL<input type="url" data-ui="tools.image" placeholder="https://.../tools-bg.png"></label><label>Border <select data-ui="tools.borderOn"><option value="on">On</option><option value="off">Off</option></select></label><label>Border color<input type="color" data-ui="tools.border" value="#d4ad62"></label><label>Text/icon color<input type="color" data-ui="tools.text" value="#4b2e18"></label></div>
  </div><div class="ui-design-actions"><button class="btn" id="uiDesignReset" type="button">Reset Design</button><button class="btn gold" id="uiDesignPreview" type="button">Open Live Preview</button></div>
 </section><section class="tab" id="tab-flow" hidden>
-<div class="heading"><div><h1>Story Flow</h1><div class="muted">Scenes ko cards ki tarah dekhein aur choices ko blue wires se connect karein.</div></div><div class="flow-actions"><button class="btn gold" id="flowAddScene">＋ Add Scene</button><button class="btn" id="flowArrange">Auto Arrange</button><button class="btn" id="flowFit">Fit All</button></div></div>
-<div class="flow-help">Blue wire banane ke liye kisi Choice ke ● port par tap karein, phir destination Scene card par tap karein. Card ko drag karke jagah badlein. Card par Edit dabakar scene khol sakte hain.</div>
+<div class="flow-workspace-head"><div class="flow-workspace-title">🔗 Story Flow <span>Visual Scene Connector</span></div><div class="flow-actions"><button class="btn gold" id="flowAddScene">＋ Add Scene</button><button class="btn" id="flowArrange">Auto Arrange</button><button class="btn" id="flowFit">Fit</button><button class="btn" id="flowHelpToggle" aria-expanded="false">ⓘ Help</button></div></div>
+<div class="flow-help" id="flowHelpPanel" hidden>Blue connector ko seedha drag karein: Choice ke blue ● port ko press karke rakhein, phir jis Scene se jodna hai uske blue target par chhod dein. Scene card ko khaali jagah se drag karke move karein. Edit se scene editor khulega.</div>
 <div id="storyFlowViewport"><div id="storyFlowCanvas"><svg id="storyFlowWires"></svg><div id="storyFlowNodes"></div></div></div>
-<div class="flow-footer"><span id="flowStatus">Har choice ka alag connection hota hai.</span><button class="btn" id="flowCancelWire" type="button">Cancel connection</button></div>
+<div class="flow-footer"><span id="flowStatus">Blue ● connector ko drag karke doosre Scene ke target par chhodein.</span><button class="btn" id="flowCancelWire" type="button">Cancel</button></div>
 </section><section class="tab" id="tab-builder" hidden><div class="heading"><div><h1>Story Sequence</h1><div class="muted">Har line, uska artwork aur uske choices ek hi block mein banayein.</div></div><button class="btn gold" id="addBlockTop">＋ Add Line</button></div><div id="blocks"></div><button class="add" id="addBlock">＋ Add Next Story / Dialogue Block</button><p class="hint">Har block ek story moment hai. Choice ke saath agla block select karke branching story bana sakte hain.</p></section>
 <section class="tab" id="tab-details" hidden><div class="heading"><div><h1>Game Details</h1><div class="muted">Apne game ki basic information set karein.</div></div></div><div class="panel"><div class="field"><label>Game Name</label><input id="gameName" value="Mera Pehla Game" placeholder="Game name"></div><div class="field"><label>Short Description</label><textarea id="gameDesc" placeholder="Game description">Ek interactive kahani jahan har choice ka asar hoga.</textarea></div><div class="grid2"><div class="field"><label>Genre</label><select id="genre"><option>Drama</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Horror</option><option>Fantasy</option><option>Adventure</option><option>Comedy</option></select></div><div class="field"><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><div class="grid2"><div class="field"><label>Background Music</label><label class="upload">Upload music<input id="musicUpload" type="file" accept="audio/*"></label></div><div class="field"><label>Sound Effects</label><label class="upload">Upload SFX<input id="sfxUpload" type="file" accept="audio/*"></label></div></div></div></section>
 <section class="tab" id="tab-editor"><div class="heading"><div><h1>Story Editor</h1><div class="muted">Yahin apni kahani, scenes, dialogue aur choices banayein. Preview alag screen par hai.</div></div><button class="btn" id="editorPreviewBtn">▶ Preview Game</button></div><details class="preview-editor" id="previewEditor" open><summary>Story Editor</summary><div class="preview-editor-body" id="previewEditorBody"></div></details></section>
@@ -653,14 +653,18 @@ function renderStoryFlow(){
  nodes.innerHTML=blocks.map(flowNodeMarkup).join('');
  nodes.querySelectorAll('[data-flow-name]').forEach(inp=>inp.oninput=()=>{blocks[+inp.dataset.flowName].sceneName=inp.value;scheduleAutoSave()});
  nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
- nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};$('flowStatus').textContent='Scene '+(scene+1)+' ke Choice '+(choice+1)+' ka wire: destination Scene par tap karein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))});
- nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{const dest=+btn.dataset.flowInput;if(!flowPending){$('flowStatus').textContent='Pehle kisi Choice ke blue ● port ko tap karein.';return}if(dest===flowPending.scene){$('flowStatus').textContent='Choice ko apne hi Scene se connect nahi kar sakte.';return}blocks[flowPending.scene].choices[flowPending.choice].target=dest;flowPending=null;scheduleAutoSave();renderStoryFlow();$('flowStatus').textContent='Connection saved.'});
+ nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
+ nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0};node.setPointerCapture(e.pointerId);e.preventDefault()});
+  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0};e.preventDefault()});
   node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node)return;const x=Math.max(0,flowDrag.left+e.clientX-flowDrag.x),y=Math.max(0,flowDrag.top+e.clientY-flowDrag.y);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
   const end=()=>{if(flowDrag?.node===node){flowDrag=null;scheduleAutoSave()}};
   node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
  });
+ const viewport=$('storyFlowViewport');
+ viewport.onpointermove=e=>{if(!flowPending)return;const rect=viewport.getBoundingClientRect(),canvas=$('storyFlowCanvas');let p=viewport.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');$('storyFlowWires').append(p)}const source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source)return;const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;p.setAttribute('d','M '+x1+' '+y1+' C '+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2)};
+ viewport.onpointerup=e=>{if(!flowPending)return;const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]');if(target){const dest=+target.dataset.flowInput;if(dest!==flowPending.scene){blocks[flowPending.scene].choices[flowPending.choice].target=dest;scheduleAutoSave();flowPending=null;renderStoryFlow();$('flowStatus').textContent='Connection saved.';return}}flowPending=null;viewport.querySelector('.flow-temp-wire')?.remove();nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));nodes.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.'};
+ $('flowHelpToggle').onclick=()=>{const p=$('flowHelpPanel');p.hidden=!p.hidden;$('flowHelpToggle').setAttribute('aria-expanded',String(!p.hidden))};
  drawFlowWires();
 }
 function drawFlowWires(){
@@ -677,7 +681,7 @@ function drawFlowWires(){
 $('flowAddScene').onclick=()=>{$('addBlock').click();document.querySelector('[data-tab="flow"]').click();renderStoryFlow()};
 $('flowArrange').onclick=()=>{blocks.forEach((b,i)=>{b.flowX=45+(i%3)*370;b.flowY=40+Math.floor(i/3)*350});renderStoryFlow();scheduleAutoSave()};
 $('flowFit').onclick=()=>{const v=$('storyFlowViewport');v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='All Scene cards canvas par arrange hain.'};
-$('flowCancelWire').onclick=()=>{flowPending=null;$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'))};
+$('flowCancelWire').onclick=()=>{flowPending=null;$('storyFlowViewport').querySelector('.flow-temp-wire')?.remove();$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));$('storyFlowNodes').querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'))};
 window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()});
 </script>
 <style id="kahani-full-game-preview">
@@ -888,5 +892,41 @@ window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()}
  .layout:has(#tab-flow:not([hidden]))>.side{gap:4px}
  .layout:has(#tab-flow:not([hidden]))>.side .navitem{width:40px;height:40px;min-width:40px;flex-basis:40px}
  #tab-flow .flow-actions .btn{padding:6px;font-size:9px}
+}
+</style>
+<style id="kahani-flow-workspace-v3">
+.layout:has(#tab-flow:not([hidden])){height:100dvh!important;min-height:0!important}
+.layout:has(#tab-flow:not([hidden]))~.top,.top:has(+.layout #tab-flow:not([hidden])){display:none!important}
+body:has(#tab-flow:not([hidden]))>.top{display:none!important}
+.layout:has(#tab-flow:not([hidden])){margin-top:0!important}
+.layout:has(#tab-flow:not([hidden]))>.side{height:100dvh!important;top:0!important}
+.layout:has(#tab-flow:not([hidden]))>.main{padding:8px 10px 12px!important}
+#tab-flow .flow-workspace-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:0 0 auto;padding:7px 9px;background:#f0dca5;border:1px solid #c6a568;border-radius:10px}
+.flow-workspace-title{font-weight:900;color:#4b2e18;font-size:17px}.flow-workspace-title span{font-size:10px;font-weight:600;color:#80613b;margin-left:7px}
+#tab-flow .flow-actions{display:flex;gap:6px;flex-wrap:wrap}
+#tab-flow .flow-actions .btn{padding:8px 11px}
+#tab-flow .flow-help{margin:0;flex:0 0 auto}
+#storyFlowViewport{touch-action:pan-x pan-y}
+.flow-node{touch-action:none!important;user-select:none;-webkit-user-select:none}
+.flow-node input{user-select:text;-webkit-user-select:text}
+.flow-port{position:relative;z-index:8;width:34px!important;height:34px!important;min-width:34px;touch-action:none!important;pointer-events:auto!important;cursor:crosshair}
+.flow-port:after{content:"";position:absolute;inset:-12px;border-radius:50%}
+.flow-port-active{background:#075fb6!important;transform:scale(1.13);box-shadow:0 0 0 5px #168bff55,0 0 18px #168bff!important}
+.flow-input{position:relative;z-index:7;min-height:42px;touch-action:manipulation}
+.flow-input.flow-target-ready{background:#b9ddff!important;border:2px solid #087de4!important;box-shadow:0 0 0 3px #168bff44}
+.flow-wire{pointer-events:none}
+.flow-footer{background:#f0dca5;border:1px solid #c6a568;border-radius:9px;padding:6px 9px}
+@media(max-width:760px){
+ .layout:has(#tab-flow:not([hidden])){height:100dvh!important}
+ .layout:has(#tab-flow:not([hidden]))>.side{height:56px!important;min-height:56px!important;flex-basis:56px!important;position:sticky!important;top:0!important}
+ .layout:has(#tab-flow:not([hidden]))>.main{padding:6px 7px 8px!important}
+ #tab-flow .flow-workspace-head{padding:6px;gap:6px}
+ .flow-workspace-title{font-size:15px}
+ .flow-workspace-title span{display:none}
+ #tab-flow .flow-actions{width:100%;justify-content:space-between}
+ #tab-flow .flow-actions .btn{flex:1;padding:8px 5px;font-size:10px}
+ #storyFlowViewport{min-height:0!important}
+ .flow-port{width:38px!important;height:38px!important;min-width:38px}
+ .flow-footer{font-size:10px}
 }
 </style>
