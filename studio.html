@@ -646,7 +646,7 @@ function flowText(b){const ls=Array.isArray(b.lines)&&b.lines.length?b.lines.map
 function flowSceneTitle(b,i){return (b.sceneName||('Scene '+(i+1)))}
 function flowNodeMarkup(b,i){
  const preview=flowText(b),choices=(b.choices||[]).map((ch,j)=>'<div class="flow-choice"><span class="flow-choice-text">'+esc(ch.text||('Choice '+(j+1)))+'</span><span class="flow-dest">'+(Number(ch.target)>=0&&Number(ch.target)<blocks.length?'→ '+esc(flowSceneTitle(blocks[ch.target],ch.target)):'End Game')+'</span><button type="button" class="flow-port" data-flow-port="'+i+':'+j+'" title="Connect this choice">●</button></div>').join('');
- const mobile=window.matchMedia('(max-width:760px)').matches,step=mobile?100:160;const savedX=Number(b.flowX),savedY=Number(b.flowY),fallbackX=14+(i%3)*step,fallbackY=18+Math.floor(i/3)*230;const x=Number.isFinite(savedX)&&savedX>=0&&savedX<1800?savedX:fallbackX,y=Number.isFinite(savedY)&&savedY>=0&&savedY<1800?savedY:fallbackY;return '<article class="flow-node flow-node-compact" data-flow-node="'+i+'" style="left:'+x+'px;top:'+y+'px"><header class="flow-node-head"><span class="flow-node-number">SCENE '+(i+1)+'</span><button type="button" data-flow-edit="'+i+'">Edit</button></header><div class="flow-media">'+(b.bg?'<img src="'+esc(b.bg)+'" alt="Scene background">':'<div class="flow-no-media">No background image</div>')+'</div><input class="flow-node-title-input" data-flow-name="'+i+'" value="'+esc(flowSceneTitle(b,i))+'" aria-label="Scene name"><p class="flow-lines">'+esc(preview.slice(0,155)||( 'No story lines yet'))+(preview.length>155?'…':'')+'</p><div class="flow-choice-list">'+choices+'</div><button type="button" class="flow-input" data-flow-input="'+i+'">＋ Connect to this Scene</button></article>';
+ const mobile=window.matchMedia('(max-width:760px)').matches,step=mobile?132:154;const savedX=Number(b.flowX),savedY=Number(b.flowY),fallbackX=14+(i%3)*step,fallbackY=18+Math.floor(i/3)*154;const x=Number.isFinite(savedX)&&savedX>=0&&savedX<1800?savedX:fallbackX,y=Number.isFinite(savedY)&&savedY>=0&&savedY<1800?savedY:fallbackY;return '<article class="flow-node flow-node-compact" data-flow-node="'+i+'" style="left:'+x+'px;top:'+y+'px"><header class="flow-node-head"><span class="flow-node-number">SCENE '+(i+1)+'</span><button type="button" data-flow-edit="'+i+'">Edit</button></header><div class="flow-media">'+(b.bg?'<img src="'+esc(b.bg)+'" alt="Scene background">':'<div class="flow-no-media">No background image</div>')+'</div><input class="flow-node-title-input" data-flow-name="'+i+'" value="'+esc(flowSceneTitle(b,i))+'" aria-label="Scene name"><p class="flow-lines">'+esc(preview.slice(0,155)||( 'No story lines yet'))+(preview.length>155?'…':'')+'</p><div class="flow-choice-list">'+choices+'</div><button type="button" class="flow-input" data-flow-input="'+i+'">＋ Connect to this Scene</button></article>';
 }
 function renderStoryFlow(){
  const nodes=$('storyFlowNodes');if(!nodes)return;
@@ -666,7 +666,7 @@ function renderStoryFlow(){
  viewport.onpointermove=e=>{if(!flowPending)return;const rect=viewport.getBoundingClientRect(),canvas=$('storyFlowCanvas');let p=viewport.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');$('storyFlowWires').append(p)}const source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source)return;const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;p.setAttribute('d','M '+x1+' '+y1+' C '+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2)};
  viewport.onpointerup=e=>{if(!flowPending)return;const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]');if(target){const dest=+target.dataset.flowInput;if(dest!==flowPending.scene){blocks[flowPending.scene].choices[flowPending.choice].target=dest;scheduleAutoSave();flowPending=null;renderStoryFlow();$('flowStatus').textContent='Connection saved.';return}}flowPending=null;viewport.querySelector('.flow-temp-wire')?.remove();nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));nodes.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.'};
  $('flowHelpToggle').onclick=()=>{const p=$('flowHelpPanel');p.hidden=!p.hidden;$('flowHelpToggle').setAttribute('aria-expanded',String(!p.hidden))};
- const canvas=$('storyFlowCanvas'),flowView=$('storyFlowViewport');if(canvas)canvas.style.minHeight=Math.max(900,Math.ceil(blocks.length/3)*250)+'px';
+ const canvas=$('storyFlowCanvas'),flowView=$('storyFlowViewport');if(canvas)canvas.style.minHeight=Math.max(900,Math.ceil(blocks.length/3)*170)+'px';
  requestAnimationFrame(()=>{if(flowView){flowView.scrollLeft=0;flowView.scrollTop=0}drawFlowWires()});
 }
 let flowZoom=1;function applyFlowZoom(){const canvas=$('storyFlowCanvas');if(!canvas)return;canvas.style.zoom=String(flowZoom);$('flowZoomReset').textContent=Math.round(flowZoom*100)+'%';requestAnimationFrame(drawFlowWires)}$('flowZoomIn').onclick=()=>{flowZoom=Math.min(2,Math.round((flowZoom+.1)*100)/100);applyFlowZoom()};$('flowZoomOut').onclick=()=>{flowZoom=Math.max(.4,Math.round((flowZoom-.1)*100)/100);applyFlowZoom()};$('flowZoomReset').onclick=()=>{flowZoom=1;applyFlowZoom()};
@@ -682,7 +682,7 @@ function drawFlowWires(){
  }));
 }
 $('flowAddScene').onclick=()=>{$('addBlock').click();document.querySelector('[data-tab="flow"]').click();renderStoryFlow()};
-$('flowArrange').onclick=()=>{const step=window.matchMedia('(max-width:760px)').matches?100:160;blocks.forEach((b,i)=>{b.flowX=14+(i%3)*step;b.flowY=18+Math.floor(i/3)*230});renderStoryFlow();scheduleAutoSave()};
+$('flowArrange').onclick=()=>{const step=window.matchMedia('(max-width:760px)').matches?132:154;blocks.forEach((b,i)=>{b.flowX=14+(i%3)*step;b.flowY=18+Math.floor(i/3)*154});renderStoryFlow();scheduleAutoSave()};
 $('flowFit').onclick=()=>{const v=$('storyFlowViewport');flowZoom=1;applyFlowZoom();v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='Canvas fit/reset view.'};
 $('flowCancelWire').onclick=()=>{flowPending=null;$('storyFlowViewport').querySelector('.flow-temp-wire')?.remove();$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));$('storyFlowNodes').querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'))};
 window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()});
@@ -980,4 +980,31 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 .flow-node:active{cursor:grabbing!important}
 #tab-flow .flow-actions #flowZoomIn,#tab-flow .flow-actions #flowZoomOut{min-width:34px;font-weight:900;font-size:16px}
 @media(max-width:760px){#tab-flow .flow-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}#tab-flow .flow-actions .btn{min-width:0!important;width:100%!important;padding:7px 3px!important;font-size:10px!important}}
+</style>
+
+<style id="kahani-flow-square-card-layout">
+#storyFlowCanvas{min-height:900px!important}
+#storyFlowNodes{min-height:900px!important}
+.flow-node{width:124px!important;min-width:124px!important;height:124px!important;min-height:124px!important;padding:6px!important;box-sizing:border-box!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:3px!important;z-index:1!important}
+.flow-node .flow-node-head{flex:0 0 auto;margin:0!important;padding:0 0 2px!important;gap:3px!important}
+.flow-node .flow-node-number{font-size:9px!important;line-height:1.1!important}
+.flow-node [data-flow-edit]{font-size:9px!important;padding:2px 4px!important;line-height:1.2!important}
+.flow-node .flow-media{height:58px!important;min-height:58px!important;flex:0 0 58px!important;margin:0!important}
+.flow-node .flow-node-title-input{flex:0 0 auto;font-size:10px!important;padding:3px!important;margin:0!important;min-height:20px!important}
+.flow-node .flow-lines,.flow-node .flow-choice-list,.flow-node .flow-input{display:none!important}
+.flow-node-expanded{width:245px!important;min-width:245px!important;height:auto!important;min-height:0!important;overflow:visible!important;z-index:50!important;display:block!important;box-shadow:0 10px 28px #563b1c66!important}
+.flow-node-expanded .flow-media{height:90px!important;min-height:90px!important}
+.flow-node-expanded .flow-lines{display:block!important;font-size:11px!important;min-height:0!important}
+.flow-node-expanded .flow-choice-list{display:grid!important}
+.flow-node-expanded .flow-input{display:block!important}
+.flow-node-expanded .flow-port{width:30px!important;height:30px!important;min-width:30px!important}
+@media(max-width:760px){
+.flow-node{width:112px!important;min-width:112px!important;height:112px!important;min-height:112px!important;padding:5px!important}
+.flow-node .flow-media{height:51px!important;min-height:51px!important;flex-basis:51px!important}
+.flow-node .flow-node-number{font-size:8px!important}
+.flow-node [data-flow-edit]{font-size:8px!important;padding:2px 3px!important}
+.flow-node .flow-node-title-input{font-size:9px!important;padding:2px!important}
+.flow-node-expanded{width:220px!important;min-width:220px!important;height:auto!important}
+.flow-node-expanded .flow-media{height:72px!important;min-height:72px!important}
+}
 </style>
