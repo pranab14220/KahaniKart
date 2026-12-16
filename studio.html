@@ -261,14 +261,22 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
 <section class="tab" id="tab-builder" hidden><div class="heading"><div><h1>Story Sequence</h1><div class="muted">Har line, uska artwork aur uske choices ek hi block mein banayein.</div></div><button class="btn gold" id="addBlockTop">＋ Add Line</button></div><div id="blocks"></div><button class="add" id="addBlock">＋ Add Next Story / Dialogue Block</button><p class="hint">Har block ek story moment hai. Choice ke saath agla block select karke branching story bana sakte hain.</p></section>
 <section class="tab" id="tab-details" hidden><div class="heading"><div><h1>Game Details</h1><div class="muted">Apne game ki basic information set karein.</div></div></div><div class="panel"><div class="field"><label>Game Name</label><input id="gameName" value="Mera Pehla Game" placeholder="Game name"></div><div class="field"><label>Short Description</label><textarea id="gameDesc" placeholder="Game description">Ek interactive kahani jahan har choice ka asar hoga.</textarea></div><div class="grid2"><div class="field"><label>Genre</label><select id="genre"><option>Drama</option><option>Romance</option><option>Thriller</option><option>Mystery</option><option>Horror</option><option>Fantasy</option><option>Adventure</option><option>Comedy</option></select></div><div class="field"><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div><div class="grid2"><div class="field"><label>Background Music</label><label class="upload">Upload music<input id="musicUpload" type="file" accept="audio/*"></label></div><div class="field"><label>Sound Effects</label><label class="upload">Upload SFX<input id="sfxUpload" type="file" accept="audio/*"></label></div></div></div></section>
 <section class="tab" id="tab-editor"><div class="heading"><div><h1>Story Editor</h1><div class="muted">Yahin apni kahani, scenes, dialogue aur choices banayein. Preview alag screen par hai.</div></div><button class="btn" id="editorPreviewBtn">▶ Preview Game</button></div><details class="preview-editor" id="previewEditor" open><summary>Story Editor</summary><div class="preview-editor-body" id="previewEditorBody"></div></details></section>
-<section class="tab" id="tab-play" hidden><div class="heading"><div><h1>Live Game Preview</h1><div class="muted">Yahan apni kahani ko player ki tarah test karein.</div></div><div class="preview-head-actions"><button class="btn" id="fullBtn">⛶ Full Screen</button></div></div><div class="preview-wrap" id="previewWrap"><div class="preview" id="preview"><div class="dialogue"><div class="speaker" id="speaker">Narrator</div><div class="line" id="lineText"></div><button class="choice dialogue-next" id="dialogueNext" type="button" hidden>Next →</button><div class="choices" id="choicePreview"></div></div><div class="preview-tools"><div class="preview-tools-left"><button class="btn preview-icon-btn" id="layoutModeToggle" type="button" aria-label="Layout editor" title="Edit game layout">✥</button><div class="preview-tool-group" id="saveToolGroup"><button class="btn preview-icon-btn" id="saveMenuToggle" type="button" aria-label="Save and load" title="Save and load">❤️</button><div class="preview-tool-menu" id="saveToolMenu"><button class="btn preview-icon-btn" id="saveGame" type="button" aria-label="Save game" title="Save">💾</button><button class="btn preview-icon-btn" id="loadGame" type="button" aria-label="Load game" title="Load">📂</button></div></div></div><div class="preview-tools-right"><div class="preview-tool-group" id="shareToolGroup"><button class="btn preview-icon-btn share-main-icon" id="shareMenuToggle" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button><div class="preview-tool-menu share-tool-menu" id="shareToolMenu"><button class="btn preview-icon-btn" id="copyShareLink" type="button" aria-label="Copy link" title="Copy link">🔗</button><button class="btn preview-icon-btn" id="nativeShare" type="button" aria-label="Share with apps" title="Share with apps">📤</button></div></div><div class="preview-tool-group" id="audioToolGroup"><button class="btn preview-icon-btn" id="audioMenuToggle" type="button" aria-label="Audio controls" title="Audio controls">🎵</button><div class="preview-tool-menu" id="audioToolMenu"><button class="btn preview-icon-btn" id="musicToggle" type="button" aria-label="Toggle music" title="Music">♫</button><button class="btn preview-icon-btn" id="sfxToggle" type="button" aria-label="Toggle sound effects" title="Sound effects">🔊</button></div></div></div></div><div id="layoutEditPanel" aria-label="Visual layout editor">
+<section class="tab" id="tab-play" hidden><div class="heading"><div><h1>Live Game Preview</h1><div class="muted">Yahan apni kahani ko player ki tarah test karein.</div></div><div class="preview-head-actions"><button class="btn" id="fullBtn">⛶ Full Screen</button></div></div><div class="preview-wrap" id="previewWrap"><div class="preview" id="preview"><div class="dialogue"><div class="speaker" id="speaker">Narrator</div><div class="line" id="lineText"></div><button class="choice dialogue-next" id="dialogueNext" type="button" hidden>Next →</button><div class="choices" id="choicePreview"></div></div><div class="preview-tools"><div class="preview-tools-left"><div class="preview-tool-group" id="saveToolGroup"><button class="btn preview-icon-btn" id="saveMenuToggle" type="button" aria-label="Save and load" title="Save and load">❤️</button><div class="preview-tool-menu" id="saveToolMenu"><button class="btn preview-icon-btn" id="saveGame" type="button" aria-label="Save game" title="Save">💾</button><button class="btn preview-icon-btn" id="loadGame" type="button" aria-label="Load game" title="Load">📂</button></div></div></div><div class="preview-tools-right"><div class="preview-tool-group" id="shareToolGroup"><button class="btn preview-icon-btn share-main-icon" id="shareMenuToggle" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg></button><div class="preview-tool-menu share-tool-menu" id="shareToolMenu"><button class="btn preview-icon-btn" id="copyShareLink" type="button" aria-label="Copy link" title="Copy link">🔗</button><button class="btn preview-icon-btn" id="nativeShare" type="button" aria-label="Share with apps" title="Share with apps">📤</button></div></div><div class="preview-tool-group" id="audioToolGroup"><button class="btn preview-icon-btn" id="audioMenuToggle" type="button" aria-label="Audio controls" title="Audio controls">🎵</button><div class="preview-tool-menu" id="audioToolMenu"><button class="btn preview-icon-btn" id="musicToggle" type="button" aria-label="Toggle music" title="Music">♫</button><button class="btn preview-icon-btn" id="sfxToggle" type="button" aria-label="Toggle sound effects" title="Sound effects">🔊</button></div></div></div></div><div id="layoutEditPanel" aria-label="Visual layout editor">
  <div class="layout-panel-head"><strong>✥ Visual Layout</strong><button type="button" id="layoutClose">×</button></div>
- <label>Element <select id="layoutTarget"><option value="bgimg">Background</option><option value="char">Character</option><option value="dialogue">Dialogue Box</option><option value="choices">Choices</option></select></label>
+ <label>Element <select id="layoutTarget"><option value="bgimg">Background</option><option value="char">Character</option><option value="dialogue">Dialogue Box</option><option value="choices">Choice Buttons</option><option value="nextBtn">Next Button</option></select></label>
  <div class="layout-range"><span>Position X</span><input id="layoutX" type="range" min="0" max="100" value="4"><output id="layoutXVal">4%</output></div>
  <div class="layout-range"><span>Position Y</span><input id="layoutY" type="range" min="0" max="100" value="70"><output id="layoutYVal">70%</output></div>
  <div class="layout-range"><span>Width</span><input id="layoutW" type="range" min="5" max="150" value="92"><output id="layoutWVal">92%</output></div>
  <div class="layout-range"><span>Height</span><input id="layoutH" type="range" min="5" max="150" value="26"><output id="layoutHVal">26%</output></div>
- <div class="layout-panel-actions"><button type="button" id="layoutReset">Reset element</button><button type="button" id="layoutDone">Done</button></div>
+ <div class="layout-button-settings" id="layoutButtonSettings">
+ <strong>Button Appearance</strong>
+ <div class="layout-range"><span>Text size</span><input id="layoutFont" type="range" min="8" max="32" value="15"><output id="layoutFontVal">15px</output></div>
+ <div class="layout-range"><span>Radius</span><input id="layoutRadius" type="range" min="0" max="40" value="10"><output id="layoutRadiusVal">10px</output></div>
+ <div class="layout-range"><span>Gap</span><input id="layoutGap" type="range" min="0" max="30" value="8"><output id="layoutGapVal">8px</output></div>
+ <label>Button color <input id="layoutBtnBg" type="color" value="#805027"></label>
+ <label>Text color <input id="layoutBtnText" type="color" value="#fff1d2"></label>
+</div>
+<div class="layout-panel-actions"><button type="button" id="layoutReset">Reset element</button><button type="button" id="layoutDone">Done</button></div>
  <small>Canvas par element ko drag karein. Bottom-right handle se resize karein.</small>
 </div><button class="btn preview-icon-btn back-icon-btn" id="prevLine" type="button" aria-label="Back" title="Back">❮</button></div></div></section>
 </main></div><div class="float-actions"><span class="autosave-status" id="autosaveStatus">Auto Save ON</span><button class="btn" id="saveBtn">▣ Save Draft</button><button class="btn gold" id="previewBtn">▶ Live Preview</button></div><div class="toast" id="toast"></div><audio id="music" loop></audio><audio id="sfx"></audio>
@@ -529,6 +537,56 @@ $('preview').addEventListener('pointermove',e=>{
 function endLayoutPointer(){if(layoutPointer){layoutPointer=null;scheduleAutoSave()}}
 $('preview').addEventListener('pointerup',endLayoutPointer);$('preview').addEventListener('pointercancel',endLayoutPointer);
 applyAllLayouts();syncLayoutControls();
+
+/* Floating editor launcher + button styling controls */
+layoutDefaults.nextBtn={x:4,y:70,w:42,h:12};
+function layoutElement(key){return key==='bgimg'?$ ('preview').querySelector('.bgimg'):key==='char'?$ ('preview').querySelector('.char'):key==='dialogue'?$ ('preview').querySelector('.dialogue'):key==='nextBtn'?$ ('dialogueNext'):$ ('choicePreview')}
+const oldApplyElementLayout=applyElementLayout;
+applyElementLayout=function(key){
+ const el=layoutElement(key);if(!el)return;
+ const v=layoutValue(key);el.dataset.layoutTarget=key;
+ if(key==='bgimg'){el.style.objectPosition=v.x+'% '+v.y+'%';el.style.transform='scale('+Math.max(.5,v.w/100)+')'}
+ else if(key==='char'){Object.assign(el.style,{left:v.x+'%',top:v.y+'%',width:v.w+'%',height:v.h+'%',bottom:'auto',maxWidth:'none',transform:'none',objectPosition:'bottom'})}
+ else if(key==='dialogue'){Object.assign(el.style,{left:v.x+'%',top:v.y+'%',width:v.w+'%',right:'auto',bottom:'auto',height:v.h+'%',maxHeight:'none'})}
+ else if(key==='nextBtn'){Object.assign(el.style,{position:'absolute',left:v.x+'%',top:v.y+'%',width:v.w+'%',height:v.h+'%',right:'auto',bottom:'auto',zIndex:5})}
+ else {Object.assign(el.style,{position:'relative',left:v.x+'%',top:v.y+'%',width:v.w+'%',transform:'none',display:'flex',flexDirection:'column',gap:(activeLayout().buttonGap??8)+'px'})}
+ el.classList.toggle('layout-selected',layoutEditMode&&key===$('layoutTarget').value);
+ if(key==='choices'||key==='nextBtn')applyButtonAppearance();
+};
+function buttonStyle(){const s=activeLayout().buttonStyle||{};return {font:s.font??15,radius:s.radius??10,gap:s.gap??8,bg:s.bg||'#805027',color:s.color||'#fff1d2'}}
+function applyButtonAppearance(){
+ const s=buttonStyle(),targets=[...$('choicePreview').querySelectorAll('button'),$('dialogueNext')];
+ targets.forEach(btn=>{if(!btn)return;Object.assign(btn.style,{fontSize:s.font+'px',borderRadius:s.radius+'px',background:s.bg,color:s.color,padding:'9px 14px',border:'1px solid #c49b5c'})});
+ $('choicePreview').style.gap=s.gap+'px';
+}
+function syncButtonControls(){
+ const s=buttonStyle();
+ $('layoutFont').value=s.font;$('layoutFontVal').textContent=s.font+'px';
+ $('layoutRadius').value=s.radius;$('layoutRadiusVal').textContent=s.radius+'px';
+ $('layoutGap').value=s.gap;$('layoutGapVal').textContent=s.gap+'px';
+ $('layoutBtnBg').value=s.bg;$('layoutBtnText').value=s.color;
+ $('layoutButtonSettings').style.display=['choices','nextBtn'].includes($('layoutTarget').value)?'grid':'none';
+}
+function updateButtonStyle(k,v){const b=activeLayout();if(!b.buttonStyle)b.buttonStyle={};b.buttonStyle[k]=v;syncButtonControls();applyButtonAppearance();scheduleAutoSave()}
+['Font','Radius','Gap'].forEach(k=>$('layout'+k).oninput=e=>updateButtonStyle(k.toLowerCase(),Number(e.target.value)));
+$('layoutBtnBg').oninput=e=>updateButtonStyle('bg',e.target.value);
+$('layoutBtnText').oninput=e=>updateButtonStyle('color',e.target.value);
+$('layoutTarget').addEventListener('change',syncButtonControls);
+const layoutLauncher=$('layoutModeToggle');document.body.appendChild(layoutLauncher);
+layoutLauncher.classList.add('layout-floating-launcher');
+layoutLauncher.style.position='fixed';
+layoutLauncher.style.left='auto';layoutLauncher.style.top='auto';
+layoutLauncher.style.right='18px';layoutLauncher.style.bottom='88px';
+try{const p=JSON.parse(localStorage.getItem('kahaniKartLayoutLauncher')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){layoutLauncher.style.left=p.x+'px';layoutLauncher.style.top=p.y+'px';layoutLauncher.style.right='auto';layoutLauncher.style.bottom='auto'}}catch(e){}
+let launcherDrag=null;
+layoutLauncher.addEventListener('pointerdown',e=>{if(e.target.closest('button')&&e.target!==layoutLauncher)return;launcherDrag={dx:e.clientX-layoutLauncher.getBoundingClientRect().left,dy:e.clientY-layoutLauncher.getBoundingClientRect().top};layoutLauncher.setPointerCapture(e.pointerId);e.preventDefault()});
+layoutLauncher.addEventListener('pointermove',e=>{if(!launcherDrag)return;const x=Math.max(4,Math.min(innerWidth-layoutLauncher.offsetWidth-4,e.clientX-launcherDrag.dx)),y=Math.max(4,Math.min(innerHeight-layoutLauncher.offsetHeight-4,e.clientY-launcherDrag.dy));Object.assign(layoutLauncher.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'})});
+function stopLauncherDrag(){if(!launcherDrag)return;launcherDrag=null;const r=layoutLauncher.getBoundingClientRect();try{localStorage.setItem('kahaniKartLayoutLauncher',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}
+layoutLauncher.addEventListener('pointerup',stopLauncherDrag);layoutLauncher.addEventListener('pointercancel',stopLauncherDrag);
+const originalSyncLayoutControls=syncLayoutControls;
+syncLayoutControls=function(){originalSyncLayoutControls();syncButtonControls()};
+const originalSetLayoutMode=setLayoutMode;
+setLayoutMode=function(on){originalSetLayoutMode(on);syncButtonControls()};
 </script>
 <style id="kahani-full-game-preview">
 /* The preview is one continuous game canvas; utility controls float over the game. */
@@ -603,4 +661,14 @@ applyAllLayouts();syncLayoutControls();
 #preview.layout-editing .dialogue{overflow:visible}
 #preview.layout-editing .choices{touch-action:none}
 @media(max-width:520px){#layoutEditPanel{top:44px;padding:9px;gap:6px}#layoutEditPanel .layout-range{grid-template-columns:58px 1fr 34px;font-size:11px}}
+</style>
+<style id="kahani-floating-layout-button-editor">
+.layout-floating-launcher{z-index:10000!important;width:54px!important;height:54px!important;min-width:54px!important;border-radius:50%!important;background:#805027!important;color:#fff1d2!important;border:2px solid #f0c56c!important;box-shadow:0 5px 18px #0009!important;font-size:23px!important;touch-action:none;cursor:grab;display:grid!important;place-items:center;padding:0!important}
+.layout-floating-launcher.layout-active{background:#d49a37!important;color:#28190f!important}
+#layoutEditPanel{position:fixed!important;top:auto!important;bottom:154px!important;left:auto!important;right:12px!important;transform:none!important;z-index:9999!important;max-height:65vh;overflow:auto}
+#layoutEditPanel .layout-button-settings{display:grid;gap:7px;border-top:1px solid #997342;padding-top:7px}
+#layoutEditPanel .layout-button-settings strong{font-size:11px;color:#ffd77b}
+#layoutEditPanel .layout-button-settings label{grid-template-columns:90px 1fr}
+#preview.layout-editing #dialogueNext{touch-action:none;cursor:move}
+@media(max-width:520px){.layout-floating-launcher{width:48px!important;height:48px!important;min-width:48px!important;right:14px!important;bottom:82px!important}#layoutEditPanel{right:8px!important;bottom:140px!important;width:min(340px,calc(100% - 16px))}}
 </style>
