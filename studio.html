@@ -270,7 +270,7 @@ body{background:#f6e9c3!important;background-image:radial-gradient(ellipse at 12
   <div class="ui-design-card"><h3>Share / Music / SFX Buttons</h3><label>Display<select data-ui="tools.display"><option value="emoji">Only emoji</option><option value="text">Only text</option><option value="both">Text + Emoji</option></select></label><label>Share text<input data-ui="share.label" value="Share"></label><label>Music text<input data-ui="music.label" value="Music"></label><label>SFX text<input data-ui="sfx.label" value="Sound"></label><label>Background mode<select data-ui="tools.mode"><option value="color">Color</option><option value="transparent">Transparent</option><option value="image">Image URL</option></select></label><label>Background color<input type="color" data-ui="tools.bg" value="#f0dda8"></label><label>Background image URL<input type="url" data-ui="tools.image" placeholder="https://.../tools-bg.png"></label><label>Border <select data-ui="tools.borderOn"><option value="on">On</option><option value="off">Off</option></select></label><label>Border color<input type="color" data-ui="tools.border" value="#d4ad62"></label><label>Text/icon color<input type="color" data-ui="tools.text" value="#4b2e18"></label></div>
  </div><div class="ui-design-actions"><button class="btn" id="uiDesignReset" type="button">Reset Design</button><button class="btn gold" id="uiDesignPreview" type="button">Open Live Preview</button></div>
 </section><section class="tab" id="tab-flow" hidden>
-<div class="flow-workspace-head"><div class="flow-workspace-title">🔗 Story Flow <span>Visual Scene Connector</span></div><div class="flow-actions"><button class="btn gold" id="flowAddScene">＋ Add Scene</button><button class="btn" id="flowArrange">Auto Arrange</button><button class="btn" id="flowFit">Fit</button><button class="btn" id="flowHelpToggle" aria-expanded="false">ⓘ Help</button></div></div>
+<div class="flow-workspace-head"><div class="flow-workspace-title">🔗 Story Flow <span>Visual Scene Connector</span></div><div class="flow-actions"><button class="btn gold" id="flowAddScene">＋ Add Scene</button><button class="btn" id="flowArrange">Auto Arrange</button><button class="btn" id="flowZoomOut" type="button">−</button><button class="btn" id="flowZoomReset" type="button">100%</button><button class="btn" id="flowZoomIn" type="button">＋</button><button class="btn" id="flowFit">Fit</button><button class="btn" id="flowHelpToggle" aria-expanded="false">ⓘ Help</button></div></div>
 <div class="flow-help" id="flowHelpPanel" hidden>Blue connector ko seedha drag karein: Choice ke blue ● port ko press karke rakhein, phir jis Scene se jodna hai uske blue target par chhod dein. Scene card ko khaali jagah se drag karke move karein. Edit se scene editor khulega.</div>
 <div id="storyFlowViewport"><div id="storyFlowCanvas"><svg id="storyFlowWires"></svg><div id="storyFlowNodes"></div></div></div>
 <div class="flow-footer"><span id="flowStatus">Blue ● connector ko drag karke doosre Scene ke target par chhodein.</span><button class="btn" id="flowCancelWire" type="button">Cancel</button></div>
@@ -657,9 +657,9 @@ function renderStoryFlow(){
  nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
  nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
-  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false}});
-  node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node)return;const x=Math.max(0,flowDrag.left+e.clientX-flowDrag.x),y=Math.max(0,flowDrag.top+e.clientY-flowDrag.y);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
-  const end=()=>{if(flowDrag?.node===node){flowDrag=null;scheduleAutoSave()}};
+  node.addEventListener('pointerdown',e=>{if(e.target.closest('button,input'))return;const i=+node.dataset.flowNode;flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};try{node.setPointerCapture(e.pointerId)}catch(_){}});
+  node.addEventListener('pointermove',e=>{if(!flowDrag||flowDrag.node!==node||flowDrag.pointerId!==e.pointerId)return;const dx=e.clientX-flowDrag.x,dy=e.clientY-flowDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)flowDrag.moved=true;const x=Math.max(0,flowDrag.left+dx),y=Math.max(0,flowDrag.top+dy);node.style.left=x+'px';node.style.top=y+'px';blocks[flowDrag.i].flowX=x;blocks[flowDrag.i].flowY=y;drawFlowWires()});
+  const end=e=>{if(flowDrag?.node===node&&(!e||flowDrag.pointerId===e.pointerId)){flowDrag=null;scheduleAutoSave()}};
   node.addEventListener('pointerup',end);node.addEventListener('pointercancel',end);
  });
  const viewport=$('storyFlowViewport');
@@ -669,6 +669,7 @@ function renderStoryFlow(){
  const canvas=$('storyFlowCanvas'),flowView=$('storyFlowViewport');if(canvas)canvas.style.minHeight=Math.max(900,Math.ceil(blocks.length/3)*250)+'px';
  requestAnimationFrame(()=>{if(flowView){flowView.scrollLeft=0;flowView.scrollTop=0}drawFlowWires()});
 }
+let flowZoom=1;function applyFlowZoom(){const canvas=$('storyFlowCanvas');if(!canvas)return;canvas.style.zoom=String(flowZoom);$('flowZoomReset').textContent=Math.round(flowZoom*100)+'%';requestAnimationFrame(drawFlowWires)}$('flowZoomIn').onclick=()=>{flowZoom=Math.min(2,Math.round((flowZoom+.1)*100)/100);applyFlowZoom()};$('flowZoomOut').onclick=()=>{flowZoom=Math.max(.4,Math.round((flowZoom-.1)*100)/100);applyFlowZoom()};$('flowZoomReset').onclick=()=>{flowZoom=1;applyFlowZoom()};
 function drawFlowWires(){
  const svg=$('storyFlowWires'),canvas=$('storyFlowCanvas');if(!svg||!canvas)return;
  const width=Math.max(canvas.scrollWidth,900),height=Math.max(canvas.scrollHeight,650);
@@ -681,8 +682,8 @@ function drawFlowWires(){
  }));
 }
 $('flowAddScene').onclick=()=>{$('addBlock').click();document.querySelector('[data-tab="flow"]').click();renderStoryFlow()};
-$('flowArrange').onclick=()=>{blocks.forEach((b,i)=>{b.flowX=24+(i%3)*104;b.flowY=24+Math.floor(i/3)*250});renderStoryFlow();scheduleAutoSave()};
-$('flowFit').onclick=()=>{const v=$('storyFlowViewport');v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='All Scene cards canvas par arrange hain.'};
+$('flowArrange').onclick=()=>{const step=window.matchMedia('(max-width:760px)').matches?100:160;blocks.forEach((b,i)=>{b.flowX=14+(i%3)*step;b.flowY=18+Math.floor(i/3)*230});renderStoryFlow();scheduleAutoSave()};
+$('flowFit').onclick=()=>{const v=$('storyFlowViewport');flowZoom=1;applyFlowZoom();v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='Canvas fit/reset view.'};
 $('flowCancelWire').onclick=()=>{flowPending=null;$('storyFlowViewport').querySelector('.flow-temp-wire')?.remove();$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));$('storyFlowNodes').querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'))};
 window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()});
 </script>
@@ -970,4 +971,13 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 #storyFlowNodes{position:absolute!important;display:block!important;inset:0!important;min-height:900px!important;visibility:visible!important;opacity:1!important}
 .flow-node{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:760px){#storyFlowViewport{min-height:300px!important}#storyFlowCanvas{min-width:330px!important}}
+</style>
+
+<style id="kahani-flow-pan-zoom-fix">
+#storyFlowViewport{overflow:auto!important;overscroll-behavior:contain!important;touch-action:pan-x pan-y!important}
+#storyFlowCanvas{transform:none!important;transform-origin:top left!important}
+.flow-node{touch-action:none!important;cursor:grab!important}
+.flow-node:active{cursor:grabbing!important}
+#tab-flow .flow-actions #flowZoomIn,#tab-flow .flow-actions #flowZoomOut{min-width:34px;font-weight:900;font-size:16px}
+@media(max-width:760px){#tab-flow .flow-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}#tab-flow .flow-actions .btn{min-width:0!important;width:100%!important;padding:7px 3px!important;font-size:10px!important}}
 </style>
