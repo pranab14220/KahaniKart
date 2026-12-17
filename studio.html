@@ -654,7 +654,7 @@ function renderStoryFlow(){
  nodes.querySelectorAll('[data-flow-name]').forEach(inp=>inp.oninput=()=>{blocks[+inp.dataset.flowName].sceneName=inp.value;scheduleAutoSave()});
  nodes.querySelectorAll('.flow-node').forEach(node=>node.addEventListener('click',e=>{if(e.target.closest('button,input')||node.dataset.flowJustDragged==='1'){node.dataset.flowJustDragged='0';return}const was=node.classList.contains('flow-node-expanded');nodes.querySelectorAll('.flow-node-expanded').forEach(n=>n.classList.remove('flow-node-expanded'));if(!was)node.classList.add('flow-node-expanded');requestAnimationFrame(drawFlowWires)}));
  nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
- nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice};btn.setPointerCapture?.(e.pointerId);btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice selected — blue wire ko destination Scene par drag karke chhodein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
+ nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice,pointerId:e.pointerId};btn.classList.add('flow-port-active');$('flowStatus').textContent='Blue port ko destination Scene ke target par drag karein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
  nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
   const dragHandle=node.querySelector('.flow-node-head');
@@ -696,8 +696,27 @@ function renderStoryFlow(){
   const endPan=e=>{if(pan&&pan.id===e.pointerId)pan=null};
   viewport.addEventListener('pointerup',endPan);viewport.addEventListener('pointercancel',endPan);
  }
- viewport.onpointermove=e=>{if(!flowPending)return;const rect=viewport.getBoundingClientRect(),canvas=$('storyFlowCanvas');let p=viewport.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');$('storyFlowWires').append(p)}const source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source)return;const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;p.setAttribute('d','M '+x1+' '+y1+' C '+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2)};
- viewport.onpointerup=e=>{if(!flowPending)return;const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]');if(target){const dest=+target.dataset.flowInput;if(dest!==flowPending.scene){blocks[flowPending.scene].choices[flowPending.choice].target=dest;scheduleAutoSave();flowPending=null;renderStoryFlow();$('flowStatus').textContent='Connection saved.';return}}flowPending=null;viewport.querySelector('.flow-temp-wire')?.remove();nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));nodes.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.'};
+ if(!window._kahaniFlowWireGestureBound){
+  window._kahaniFlowWireGestureBound=true;
+  const clearWireGesture=()=>{flowPending=null;document.querySelector('.flow-temp-wire')?.remove();document.querySelectorAll('.flow-input.flow-target-ready').forEach(x=>x.classList.remove('flow-target-ready'));document.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'))};
+  document.addEventListener('pointermove',e=>{
+   if(!flowPending||flowPending.pointerId!==e.pointerId)return;
+   const canvas=$('storyFlowCanvas'),svg=$('storyFlowWires'),source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source||!canvas||!svg)return;
+   let p=svg.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');svg.append(p)}
+   const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;
+   p.setAttribute('d','M '+x1+' '+y1+' C '+(x1+55)+' '+y1+' '+(x2-55)+' '+y2+' '+x2+' '+y2);e.preventDefault();
+  },{passive:false});
+  const finishWireGesture=e=>{
+   if(!flowPending||flowPending.pointerId!==e.pointerId)return;
+   const pending=flowPending,hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]'),dest=target?Number(target.dataset.flowInput):-1;
+   if(target&&dest!==pending.scene&&blocks[pending.scene]?.choices?.[pending.choice]){
+    blocks[pending.scene].choices[pending.choice].target=dest;clearWireGesture();scheduleAutoSave();renderStoryFlow();$('flowStatus').textContent='Connection saved.';return;
+   }
+   clearWireGesture();$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.';
+  };
+  document.addEventListener('pointerup',finishWireGesture);
+  document.addEventListener('pointercancel',e=>{if(flowPending&&flowPending.pointerId===e.pointerId){clearWireGesture();$('flowStatus').textContent='Wire cancelled. Dobara blue port se drag karein.'}});
+ }
  $('flowHelpToggle').onclick=()=>{const p=$('flowHelpPanel');p.hidden=!p.hidden;$('flowHelpToggle').setAttribute('aria-expanded',String(!p.hidden))};
  const canvas=$('storyFlowCanvas'),flowView=$('storyFlowViewport');if(canvas)canvas.style.minHeight=Math.max(900,Math.ceil(blocks.length/3)*170)+'px';
  requestAnimationFrame(()=>{if(flowView){flowView.scrollLeft=0;flowView.scrollTop=0}drawFlowWires()});
@@ -807,8 +826,8 @@ window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()}
 }
 #storyFlowNodes .flow-node .flow-dest{font-size:6px!important;max-width:34px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #storyFlowNodes .flow-node .flow-port{
- display:block!important;width:12px!important;height:12px!important;min-width:12px!important;
- font-size:7px!important;line-height:12px!important;padding:0!important;box-shadow:0 0 0 1px #d5eaff!important
+ display:block!important;width:8px!important;height:8px!important;min-width:8px!important;
+ font-size:6px!important;line-height:8px!important;padding:0!important;box-shadow:0 0 0 1px #d5eaff!important;border-radius:50%!important;touch-action:none!important
 }
 #storyFlowNodes .flow-node .flow-input{
  display:block!important;flex:0 0 13px!important;height:13px!important;min-height:13px!important;
@@ -930,7 +949,7 @@ window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()}
 #storyFlowViewport{height:min(70vh,760px);min-height:480px;overflow:auto;position:relative;border:1px solid #c8a86b;border-radius:12px;background-color:#ead6a6;background-image:radial-gradient(#b89a65 1px,transparent 1px);background-size:22px 22px;overscroll-behavior:contain}
 #storyFlowCanvas{position:relative;width:max(100%,1250px);height:max(100%,950px);min-width:1250px;min-height:950px}
 #storyFlowWires{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
-.flow-wire{fill:none;stroke:#168bff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 2px #24466b88)}
+.flow-wire{fill:none;stroke:#168bff;stroke-width:1.6;stroke-linecap:round;filter:none}
 #storyFlowNodes{position:absolute;inset:0;z-index:2}
 .flow-node{position:absolute;width:310px;min-height:300px;box-sizing:border-box;padding:11px;background:#f8edcf;border:1px solid #b98c4b;border-radius:12px;box-shadow:0 5px 14px #5b3c1c22;touch-action:pan-y;cursor:grab;user-select:none}
 .flow-node:active{cursor:grabbing}
@@ -972,7 +991,7 @@ window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()}
 .flow-input{padding:10px;font-size:12px}
 .flow-footer{flex:0 0 auto;padding:3px 4px}
 #storyFlowWires{z-index:1}
-.flow-wire{stroke-width:6;filter:drop-shadow(0 0 3px #168bff88)}
+.flow-wire{stroke-width:1.6;filter:none}
 @media(max-width:760px){
  .layout:has(#tab-flow:not([hidden])){height:calc(100dvh - 62px);min-height:0;flex-direction:column}
  .layout:has(#tab-flow:not([hidden]))>.side{position:sticky;top:0;z-index:50;width:100%;height:62px;min-height:62px;flex:0 0 62px;justify-content:space-around;padding:5px 8px;background:#f6e9c3;border-bottom:1px solid #c6a568}
@@ -1118,3 +1137,5 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 @media(max-width:760px){#storyFlowViewport{height:65vh!important;min-height:360px!important}#storyFlowCanvas{width:max(100%,1100px)!important;min-width:1100px!important}}
 </style>
 <style id="kahani-flow-card-drag-handle">.flow-node .flow-node-head{cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important}.flow-node.flow-node-dragging{z-index:80!important;opacity:.94!important;box-shadow:0 12px 30px #4b2e1855!important}.flow-node.flow-node-dragging .flow-node-head{cursor:grabbing!important}</style>
+
+<style id="kahani-flow-touch-wire-fix">#storyFlowNodes .flow-node{touch-action:none!important}#storyFlowNodes .flow-port,#storyFlowNodes .flow-input{touch-action:none!important;user-select:none;-webkit-user-select:none}.flow-wire{stroke-width:1.6!important;filter:none!important}</style>
