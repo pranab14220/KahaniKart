@@ -654,8 +654,8 @@ function renderStoryFlow(){
  nodes.querySelectorAll('[data-flow-name]').forEach(inp=>inp.oninput=()=>{blocks[+inp.dataset.flowName].sceneName=inp.value;scheduleAutoSave()});
  nodes.querySelectorAll('.flow-node').forEach(node=>node.addEventListener('click',e=>{if(e.target.closest('button,input')||node.dataset.flowJustDragged==='1'){node.dataset.flowJustDragged='0';return}const was=node.classList.contains('flow-node-expanded');nodes.querySelectorAll('.flow-node-expanded').forEach(n=>n.classList.remove('flow-node-expanded'));if(!was)node.classList.add('flow-node-expanded');requestAnimationFrame(drawFlowWires)}));
  nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
- nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice,pointerId:e.pointerId};btn.classList.add('flow-port-active');$('flowStatus').textContent='Blue port ko destination Scene ke target par drag karein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
- nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending)return;$('flowStatus').textContent='Blue ● port se wire drag karein aur is target par chhodein.'});
+ nodes.querySelectorAll('[data-flow-port]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const [scene,choice]=btn.dataset.flowPort.split(':').map(Number);flowPending={scene,choice,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};btn.classList.add('flow-port-active');$('flowStatus').textContent='Choice select ho gaya — ab destination Scene ke “Connect to this Scene” button par tap karein, ya dot ko drag karein.';nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.add('flow-target-ready'))}));
+ nodes.querySelectorAll('[data-flow-input]').forEach(btn=>btn.onclick=()=>{if(!flowPending){$('flowStatus').textContent='Pehle Choice ke blue dot par tap karein.';return}const source=flowPending.scene,dest=Number(btn.dataset.flowInput),choice=flowPending.choice;if(dest===source){$('flowStatus').textContent='Choice ko kisi doosre Scene se connect karein.';return}if(!blocks[source]?.choices?.[choice])return;blocks[source].choices[choice].target=dest;flowPending=null;document.querySelector('.flow-temp-wire')?.remove();nodes.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));nodes.querySelectorAll('.flow-input').forEach(x=>x.classList.remove('flow-target-ready'));scheduleAutoSave();renderStoryFlow();$('flowStatus').textContent='Connection saved.'});
  nodes.querySelectorAll('.flow-node').forEach(node=>{
   const dragHandle=node.querySelector('.flow-node-head');
   if(dragHandle)dragHandle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();e.stopPropagation();const i=Number(node.dataset.flowNode);flowDrag={node,i,pointerId:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(node.style.left)||0,top:parseFloat(node.style.top)||0,moved:false};node.classList.add('flow-node-dragging');try{dragHandle.setPointerCapture(e.pointerId)}catch(_){}});
@@ -701,6 +701,7 @@ function renderStoryFlow(){
   const clearWireGesture=()=>{flowPending=null;document.querySelector('.flow-temp-wire')?.remove();document.querySelectorAll('.flow-input.flow-target-ready').forEach(x=>x.classList.remove('flow-target-ready'));document.querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'))};
   document.addEventListener('pointermove',e=>{
    if(!flowPending||flowPending.pointerId!==e.pointerId)return;
+   const dx=e.clientX-flowPending.startX,dy=e.clientY-flowPending.startY;if(Math.abs(dx)+Math.abs(dy)>10)flowPending.moved=true;
    const canvas=$('storyFlowCanvas'),svg=$('storyFlowWires'),source=document.querySelector('[data-flow-port="'+flowPending.scene+':'+flowPending.choice+'"]');if(!source||!canvas||!svg)return;
    let p=svg.querySelector('.flow-temp-wire');if(!p){p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','flow-wire flow-temp-wire');svg.append(p)}
    const a=source.getBoundingClientRect(),cr=canvas.getBoundingClientRect(),x1=a.left-cr.left+a.width/2,y1=a.top-cr.top+a.height/2,x2=e.clientX-cr.left,y2=e.clientY-cr.top;
@@ -708,11 +709,13 @@ function renderStoryFlow(){
   },{passive:false});
   const finishWireGesture=e=>{
    if(!flowPending||flowPending.pointerId!==e.pointerId)return;
-   const pending=flowPending,hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]'),dest=target?Number(target.dataset.flowInput):-1;
+   const pending=flowPending,dx=e.clientX-pending.startX,dy=e.clientY-pending.startY;
+   if(!pending.moved&&Math.abs(dx)+Math.abs(dy)<10){flowPending={scene:pending.scene,choice:pending.choice,pointerId:null,startX:pending.startX,startY:pending.startY,moved:false};document.querySelector('.flow-temp-wire')?.remove();$('flowStatus').textContent='Choice select ho gaya — ab destination Scene ke “Connect to this Scene” button par tap karein.';return}
+   const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest('[data-flow-input]'),dest=target?Number(target.dataset.flowInput):-1;
    if(target&&dest!==pending.scene&&blocks[pending.scene]?.choices?.[pending.choice]){
     blocks[pending.scene].choices[pending.choice].target=dest;clearWireGesture();scheduleAutoSave();renderStoryFlow();$('flowStatus').textContent='Connection saved.';return;
    }
-   clearWireGesture();$('flowStatus').textContent='Connection cancel. Blue ● port se dobara drag karein.';
+   clearWireGesture();$('flowStatus').textContent='Connection cancel. Dobara blue dot par tap karein.';
   };
   document.addEventListener('pointerup',finishWireGesture);
   document.addEventListener('pointercancel',e=>{if(flowPending&&flowPending.pointerId===e.pointerId){clearWireGesture();$('flowStatus').textContent='Wire cancelled. Dobara blue port se drag karein.'}});
