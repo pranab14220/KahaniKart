@@ -650,7 +650,7 @@ function flowNodeMarkup(b,i){
 }
 function renderStoryFlow(){
  const nodes=$('storyFlowNodes');if(!nodes)return;
- nodes.innerHTML=blocks.map(flowNodeMarkup).join('');
+ nodes.innerHTML=blocks.length?blocks.map(flowNodeMarkup).join(''):'<div class="flow-empty-state"><strong>Abhi koi Scene nahi hai</strong><span>＋ Add Scene par tap karke pehla Scene banayein.</span></div>';
  nodes.querySelectorAll('[data-flow-name]').forEach(inp=>inp.oninput=()=>{blocks[+inp.dataset.flowName].sceneName=inp.value;scheduleAutoSave()});
  nodes.querySelectorAll('.flow-node').forEach(node=>node.addEventListener('click',e=>{if(e.target.closest('button,input')||node.dataset.flowJustDragged==='1'){node.dataset.flowJustDragged='0';return}const was=node.classList.contains('flow-node-expanded');nodes.querySelectorAll('.flow-node-expanded').forEach(n=>n.classList.remove('flow-node-expanded'));if(!was)node.classList.add('flow-node-expanded');requestAnimationFrame(drawFlowWires)}));
  nodes.querySelectorAll('[data-flow-edit]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.flowEdit;current=i;document.querySelector('[data-tab="editor"]').click();renderBlocks();const card=document.querySelectorAll('.block')[i];card?.classList.remove('collapsed');card?.scrollIntoView({behavior:'smooth',block:'center'})});
@@ -685,7 +685,7 @@ function renderStoryFlow(){
  if(!viewport.dataset.panBound){
   viewport.dataset.panBound='1';let pan=null;
   viewport.addEventListener('pointerdown',e=>{
-   if(e.target.closest('.flow-node,button'))return;
+   if(e.target.closest('.flow-node,button,input'))return;
    pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
    try{viewport.setPointerCapture(e.pointerId)}catch(_){}
    e.preventDefault();
@@ -1095,7 +1095,11 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 </style>
 
 <style id="kahani-flow-pan-zoom-fix">
-#storyFlowViewport{overflow:auto!important;overscroll-behavior:contain!important;touch-action:pan-x pan-y!important}
+#storyFlowViewport{overflow:auto!important;overscroll-behavior:contain!important;touch-action:none!important; -webkit-overflow-scrolling:touch}
+#storyFlowCanvas{position:relative!important}
+#storyFlowNodes{position:absolute!important;inset:0!important;z-index:4!important;min-width:100%!important;min-height:100%!important;pointer-events:none!important}
+#storyFlowNodes .flow-node{z-index:5!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+#storyFlowWires{z-index:2!important;pointer-events:none!important}
 #storyFlowCanvas{transform:none!important;transform-origin:top left!important}
 .flow-node{touch-action:none!important;cursor:grab!important}
 .flow-node:active{cursor:grabbing!important}
@@ -1148,4 +1152,13 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 .flow-choice-selected .flow-choice-text{color:#1768c5!important;font-weight:800}
 .flow-port-active{background:#1b74d4!important;color:#fff!important;box-shadow:0 0 0 5px rgba(40,125,220,.25)!important;transform:scale(1.2)}
 .flow-input.flow-target-ready{border-color:#287bd2!important;background:#e5f1ff!important;color:#155da8!important;font-weight:800!important}
+</style>
+
+<style id="kahani-flow-mobile-pan-and-visibility">
+#storyFlowViewport{touch-action:none!important;cursor:grab}
+#storyFlowViewport:active{cursor:grabbing}
+#storyFlowNodes{display:block!important;visibility:visible!important;opacity:1!important}
+#storyFlowNodes .flow-node{position:absolute!important;display:flex!important;visibility:visible!important;opacity:1!important}
+.flow-empty-state{position:absolute;left:16px;top:18px;z-index:6;display:flex;flex-direction:column;gap:8px;padding:16px 18px;max-width:260px;background:#f8edcf;border:1px solid #b98c4b;border-radius:12px;color:#4b2e18;font-size:13px;box-shadow:0 3px 10px #5b3c1c22}
+.flow-empty-state span{font-size:11px;color:#805027}
 </style>
