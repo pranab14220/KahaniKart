@@ -740,6 +740,22 @@ $('flowAddScene').onclick=()=>{$('addBlock').click();document.querySelector('[da
 $('flowArrange').onclick=()=>{const step=window.matchMedia('(max-width:760px)').matches?132:154;blocks.forEach((b,i)=>{b.flowX=14+(i%3)*step;b.flowY=18+Math.floor(i/3)*154});renderStoryFlow();scheduleAutoSave()};
 $('flowFit').onclick=()=>{const v=$('storyFlowViewport');flowZoom=1;applyFlowZoom();v.scrollTo({left:0,top:0,behavior:'smooth'});$('flowStatus').textContent='Canvas fit/reset view.'};
 $('flowCancelWire').onclick=()=>{flowPending=null;$('storyFlowViewport').querySelector('.flow-temp-wire')?.remove();$('flowStatus').textContent='Connection cancel kar diya.';$('storyFlowNodes').querySelectorAll('.flow-input').forEach(x=>{x.classList.remove('flow-target-ready');x.textContent='＋ Connect to this Scene'});$('storyFlowNodes').querySelectorAll('.flow-port-active').forEach(x=>x.classList.remove('flow-port-active'));$('storyFlowNodes').querySelectorAll('.flow-choice-selected').forEach(x=>x.classList.remove('flow-choice-selected'))};
+
+// Reliable Story Flow activation: rebuild after the tab has become visible.
+function kahaniRefreshFlow(){
+ const tab=$('tab-flow'),nodes=$('storyFlowNodes'),canvas=$('storyFlowCanvas');
+ if(!tab||!nodes||tab.hidden)return;
+ try{
+  if(!Array.isArray(blocks))blocks=[];
+  renderStoryFlow();
+  requestAnimationFrame(()=>{drawFlowWires();$('flowStatus').textContent=blocks.length+' Scene(s) loaded. Canvas ko drag karke move karein.'});
+ }catch(err){
+  nodes.innerHTML='<div class="flow-empty-state"><strong>Story Flow load nahi ho paya</strong><span>'+esc(err?.message||'Unknown error')+'</span><button type="button" onclick="kahaniRefreshFlow()">Retry</button></div>';
+  $('flowStatus').textContent='Story Flow error: '+(err?.message||'Unknown error');
+ }
+}
+document.querySelectorAll('[data-tab="flow"]').forEach(btn=>btn.addEventListener('click',()=>{requestAnimationFrame(kahaniRefreshFlow);setTimeout(kahaniRefreshFlow,120)}));
+
 window.addEventListener('resize',()=>{if(!$('tab-flow')?.hidden)drawFlowWires()});
 </script>
 <style id="kahani-full-game-preview">
@@ -1161,4 +1177,12 @@ body:has(#tab-flow:not([hidden]))>.top{display:none!important}
 #storyFlowNodes .flow-node{position:absolute!important;display:flex!important;visibility:visible!important;opacity:1!important}
 .flow-empty-state{position:absolute;left:16px;top:18px;z-index:6;display:flex;flex-direction:column;gap:8px;padding:16px 18px;max-width:260px;background:#f8edcf;border:1px solid #b98c4b;border-radius:12px;color:#4b2e18;font-size:13px;box-shadow:0 3px 10px #5b3c1c22}
 .flow-empty-state span{font-size:11px;color:#805027}
+</style>
+
+<style id="kahani-flow-reliable-render">
+#storyFlowViewport{position:relative!important;overflow:auto!important;touch-action:pan-x pan-y!important}
+#storyFlowCanvas{position:relative!important;display:block!important;width:1250px!important;min-width:1250px!important;height:950px!important;min-height:950px!important;zoom:1!important}
+#storyFlowNodes{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-width:1250px!important;min-height:950px!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:4!important;pointer-events:none!important}
+#storyFlowNodes .flow-node{position:absolute!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#storyFlowWires{position:absolute!important;left:0!important;top:0!important;z-index:2!important;pointer-events:none!important}
 </style>
