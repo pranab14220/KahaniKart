@@ -642,7 +642,7 @@ $('uiDesignPreview').onclick=()=>document.querySelector('[data-tab="play"]').cli
 loadUIDesignControls();applyGameUIDesign();
 
 /* Visual story flow canvas with draggable scene nodes and per-choice wire ports */
-let flowPending=null,flowDrag=null;
+var flowPending=null,flowDrag=null;
 function flowText(b){const ls=Array.isArray(b.lines)&&b.lines.length?b.lines.map(x=>x.text||'').filter(Boolean):[b.text||''];return ls.join(' ').replace(/\s+/g,' ').trim()}
 function flowSceneTitle(b,i){return (b.sceneName||('Scene '+(i+1)))}
 function flowNodeMarkup(b,i){
